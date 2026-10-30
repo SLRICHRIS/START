@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "start-tokenomics"
+version = "1.0.0"
+description = "Tenant-scoped AI telemetry, outcome accounting and Power BI DirectQuery for START"
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi>=0.135,<1", "uvicorn>=0.40,<1", "sqlalchemy>=2.0.40,<3",
+  "psycopg[binary]>=3.2,<4", "redis>=6,<9", "pydantic-settings>=2.8,<3",
+  "httpx>=0.28,<1", "prometheus-client>=0.22,<1", "alembic>=1.16,<2"
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10", "pytest-cov>=6,<8", "ruff>=0.12,<1", "jsonschema>=4.24,<5", "pip-audit>=2.9,<3", "build>=1.2,<2"]
+
+[project.scripts]
+start-admin = "start_api.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["postgres: requires isolated PostgreSQL and Redis services"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 110
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/start_api/app.py" = ["B008"]
+

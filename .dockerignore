@@ -1,0 +1,12 @@
+.git
+.env*
+.private
+.venv
+research
+powerbi
+tests
+artifacts
+__pycache__
+.pytest_cache
+.coverage
+
