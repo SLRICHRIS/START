@@ -8,27 +8,78 @@ on:
 permissions: {}
 jobs:
   recover:
+    name: Recover ${{ matrix.file }} part ${{ matrix.part }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        include:
+          - file: requests.csv.gz
+            part: 0
+          - file: requests.csv.gz
+            part: 1
+          - file: requests.csv.gz
+            part: 2
+          - file: requests.csv.gz
+            part: 3
+          - file: requests.csv.gz
+            part: 4
+          - file: requests.csv.gz
+            part: 5
+          - file: requests.csv.gz
+            part: 6
+          - file: requests.csv.gz
+            part: 7
+          - file: journey_mart.csv.gz
+            part: 0
+          - file: journey_mart.csv.gz
+            part: 1
+          - file: journey_mart.csv.gz
+            part: 2
+          - file: journey_mart.csv.gz
+            part: 3
+          - file: journey_mart.csv.gz
+            part: 4
+          - file: journey_mart.csv.gz
+            part: 5
+          - file: journey_mart.csv.gz
+            part: 6
+          - file: journey_mart.csv.gz
+            part: 7
+          - file: journey_mart.csv.gz
+            part: 8
+          - file: journey_mart.csv.gz
+            part: 9
+          - file: journey_mart.csv.gz
+            part: 10
+          - file: journey_mart.csv.gz
+            part: 11
     steps:
-      - name: Read the existing public archive and verify the two synthetic inputs
+      - name: Read a verified chunk from the existing public archive
         shell: bash
+        env:
+          FILE_NAME: ${{ matrix.file }}
+          PART: ${{ matrix.part }}
         run: |
           python - <<'PY'
-          import base64, hashlib, io, urllib.request, zipfile
+          import base64, hashlib, io, os, urllib.request, zipfile
+          name = os.environ['FILE_NAME']
+          part = int(os.environ['PART'])
+          expected = {'journey_mart.csv.gz': 'dfab28423e24a367e01670895df5c67825c6f4d5799e366906793f3889c001ac', 'requests.csv.gz': '6660a18905f857beff816b65cd7067b54185210750618a602fe5e227985b120e'}[name]
           url = 'https://raw.githubusercontent.com/SLRICHRIS/START/16f31e65aceb33878f8bad6b4d65f24a5bad0ab4/START-Tokenomics-v1.0-API-PowerBI.zip'
           with urllib.request.urlopen(url, timeout=90) as response:
               archive = response.read()
           with zipfile.ZipFile(io.BytesIO(archive)) as source:
-              for name, expected in [
-                  ('journey_mart.csv.gz', 'dfab28423e24a367e01670895df5c67825c6f4d5799e366906793f3889c001ac'),
-                  ('requests.csv.gz', '6660a18905f857beff816b65cd7067b54185210750618a602fe5e227985b120e'),
-              ]:
-                  data = source.read('START-Tokenomics/research/inputs/' + name)
-                  assert hashlib.sha256(data).hexdigest() == expected
-                  encoded = base64.b64encode(data).decode('ascii')
-                  print('START_FILE_BEGIN ' + name + ' ' + str(len(data)) + ' ' + expected, flush=True)
-                  for offset in range(0, len(encoded), 4096):
-                      print('START_FILE_DATA ' + encoded[offset:offset+4096], flush=True)
-                  print('START_FILE_END ' + name, flush=True)
+              data = source.read('START-Tokenomics/research/inputs/' + name)
+          assert hashlib.sha256(data).hexdigest() == expected
+          chunk_size = 524286
+          chunk = data[part * chunk_size:(part + 1) * chunk_size]
+          assert chunk
+          encoded = base64.b64encode(chunk).decode('ascii')
+          print('START_PART_BEGIN', name, part, len(data), len(chunk), hashlib.sha256(chunk).hexdigest(), flush=True)
+          for offset in range(0, len(encoded), 4096):
+              print('START_PART_DATA ' + encoded[offset:offset + 4096], flush=True)
+          print('START_PART_END', name, part, flush=True)
           PY
