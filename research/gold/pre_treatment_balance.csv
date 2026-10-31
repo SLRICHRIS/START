@@ -1,0 +1,7 @@
+covariate,treatment,baseline_mean,treated_mean,standardized_mean_difference,evidence_status
+intent_score,efficient_ai,0.544917,0.545182,0.001356,SIMULATED
+intent_score,enhanced_ai,0.544917,0.544464,-0.002312,SIMULATED
+complexity_score,efficient_ai,0.353523,0.355532,0.011264,SIMULATED
+complexity_score,enhanced_ai,0.353523,0.355123,0.008965,SIMULATED
+supply_capacity_score,efficient_ai,0.770025,0.769029,-0.007531,SIMULATED
+supply_capacity_score,enhanced_ai,0.770025,0.769287,-0.005579,SIMULATED

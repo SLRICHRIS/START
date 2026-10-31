@@ -1,0 +1,24 @@
+table Stage
+	lineageTag: bd139657-2edb-5223-b384-7e63d967990c
+
+	column stage
+		dataType: string
+		lineageTag: 8ad31e38-11ec-563b-8a48-db8ff4d2cbdb
+		summarizeBy: none
+		sourceColumn: stage
+		sortByColumn: stage_order
+
+	column stage_order
+		dataType: int64
+		lineageTag: 58c245db-bac6-51f5-baf0-0603b9e16fd6
+		summarizeBy: none
+		sourceColumn: stage_order
+
+	partition Stage = m
+		mode: directQuery
+		source =
+				let
+				    Source = PostgreSQL.Database(Server, Database, [CreateNavigationProperties=false]),
+				    Data = Source{[Schema="reporting",Item="stages"]}[Data]
+				in
+				    Data

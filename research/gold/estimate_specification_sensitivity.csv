@@ -1,0 +1,11 @@
+metric,treatment,unadjusted_difference,adjusted_difference,evidence_status
+booked,efficient_ai,0.009767,0.009885,SIMULATED
+booked,enhanced_ai,0.018872,0.018998,SIMULATED
+fulfilled,efficient_ai,0.008244,0.008572,SIMULATED
+fulfilled,enhanced_ai,0.01876,0.019051,SIMULATED
+retained_30d,efficient_ai,0.003771,0.003937,SIMULATED
+retained_30d,enhanced_ai,0.007524,0.007767,SIMULATED
+net_contribution_inr,efficient_ai,-2.611121,-2.325198,SIMULATED
+net_contribution_inr,enhanced_ai,-2.963466,-2.776511,SIMULATED
+pre_ai_contribution_inr,efficient_ai,0.427347,0.70793,SIMULATED
+pre_ai_contribution_inr,enhanced_ai,1.143918,1.323858,SIMULATED

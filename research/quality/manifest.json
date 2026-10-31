@@ -1,0 +1,23 @@
+{
+  "release": "START v0.6",
+  "source_class": "SIMULATED",
+  "source_origin": "v0.5 gold journey + v0.5 silver request + stage progression + subscription invoices",
+  "source_rows": {
+    "journeys": 160000,
+    "requests": 116788,
+    "subscription_invoice_rows": 54,
+    "stage_progression_rows": 36
+  },
+  "data_sha256": {
+    "journey_mart.csv.gz": "dfab28423e24a367e01670895df5c67825c6f4d5799e366906793f3889c001ac",
+    "stage_progression.csv": "6c738ee6cfb53ef72d0f2d3f2e3de61c936fa87c1cf9ab1980aaddc4b94df4d3",
+    "requests.csv.gz": "6660a18905f857beff816b65cd7067b54185210750618a602fe5e227985b120e",
+    "subscriptions.csv.gz": "3c0fc9be8eb4fa912a1667838ff42365381f2b05d285b642c91e80bdbf375cb2"
+  },
+  "policy_metrics": 10,
+  "user_clusters": 83918,
+  "fx_assumed_inr_usd": 84.0,
+  "pass": 38,
+  "fail": 0,
+  "note": "Synthetic planted treatment effects; external AI token usage unknown; do not claim real-world causal effects."
+}

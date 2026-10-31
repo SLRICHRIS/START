@@ -1,0 +1,95 @@
+name: API, PostgreSQL security and Power BI validation
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: start-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: start_test
+          POSTGRES_USER: start_owner
+          POSTGRES_PASSWORD: ci_only_isolated_test_password
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U start_owner -d start_test" --health-interval 5s --health-timeout 3s --health-retries 20
+      redis:
+        image: redis:7.4-alpine
+        ports: ["6379:6379"]
+        options: --health-cmd "redis-cli ping" --health-interval 5s --health-timeout 3s --health-retries 20
+    env:
+      START_ENV: testing
+      START_DATABASE_URL: postgresql+psycopg://start_app:ci_only_app_test_password@localhost:5432/start_test
+      START_MIGRATION_DATABASE_URL: postgresql+psycopg://start_owner:ci_only_isolated_test_password@localhost:5432/start_test
+      START_KEY_PEPPER: ci-only-pepper-not-a-production-credential-0123456789
+      TEST_POSTGRES_ADMIN_URL: postgresql+psycopg://start_owner:ci_only_isolated_test_password@localhost:5432/start_test
+      TEST_POSTGRES_APP_URL: postgresql+psycopg://start_app:ci_only_app_test_password@localhost:5432/start_test
+      TEST_REDIS_URL: redis://localhost:6379/0
+      DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-dev.lock
+      - run: python -m pip install --require-hashes -r requirements-dev.lock
+      - run: python -m pip install --no-deps -e .
+      - run: ruff check src scripts migrations tests
+      - run: ruff format --check src scripts migrations tests
+      - name: Migrate and provision isolated test login
+        run: |
+          start-admin migrate
+          python - <<'PY'
+          import os, psycopg
+          from psycopg import sql
+          from sqlalchemy.engine import make_url
+          dsn = make_url(os.environ['START_MIGRATION_DATABASE_URL'])
+          with psycopg.connect(host=dsn.host, port=dsn.port, dbname=dsn.database, user=dsn.username, password=dsn.password) as c:
+              c.execute(sql.SQL('ALTER ROLE start_app PASSWORD {}').format(sql.Literal('ci_only_app_test_password')))
+          PY
+      - run: pytest -q --junitxml=artifacts/tests.xml --cov=start_api --cov=start_sdk --cov-report=xml:artifacts/coverage.xml
+      - run: python scripts/validate_powerbi.py
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
+        with:
+          dotnet-version: "10.0.x"
+      - run: dotnet run --project tools/ValidateModel -- powerbi/START.SemanticModel/definition
+      - run: python scripts/release_check.py
+      - run: pip-audit -r requirements.lock --progress-spinner off
+      - name: Validate container configuration
+        run: |
+          python scripts/configure.py
+          docker compose config --quiet
+          docker build -t start-tokenomics:test .
+      - name: Start the production API image against isolated services
+        run: |
+          docker run -d --name start-runtime-smoke --network host --read-only --tmpfs /tmp --cap-drop ALL --security-opt no-new-privileges \
+            -e START_ENV=production -e START_DATABASE_URL="$TEST_POSTGRES_APP_URL" \
+            -e START_REDIS_URL="$TEST_REDIS_URL" -e START_KEY_PEPPER="$START_KEY_PEPPER" start-tokenomics:test
+          python - <<'PY'
+          import time, urllib.request
+          for attempt in range(30):
+              try:
+                  with urllib.request.urlopen('http://localhost:8000/health/ready',timeout=2) as r:
+                      assert r.status == 200
+                      break
+              except Exception:
+                  if attempt == 29: raise
+                  time.sleep(1)
+          PY
+          docker stop start-runtime-smoke
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: verification-results
+          path: artifacts/
+          retention-days: 7
+

@@ -1,0 +1,2 @@
+The JSON schemas in this directory are versioned Microsoft Power BI/Fabric schema files fetched from [microsoft/json-schemas](https://github.com/microsoft/json-schemas). `manifest.json` records exact source URLs and SHA-256 digests. Their original license and notices remain applicable; consult the upstream repository. These files validate report structure and are not Power BI executables or customer data.
+

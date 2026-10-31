@@ -1,0 +1,29 @@
+relationship dc562e71-14d5-5ef4-a676-675be7d6e51a
+	fromColumn: Usage.stage
+	toColumn: Stage.stage
+	crossFilteringBehavior: oneDirection
+
+relationship 961d204f-6aa2-54be-9510-4ee153f401d0
+	fromColumn: Usage.stakeholder
+	toColumn: Stakeholder.stakeholder
+	crossFilteringBehavior: oneDirection
+
+relationship ee7fb24a-3404-5c93-a925-9ebad72f624b
+	fromColumn: Journeys.stakeholder
+	toColumn: Stakeholder.stakeholder
+	crossFilteringBehavior: oneDirection
+
+relationship bb4522e6-261f-58df-9ab6-90d4474614ed
+	fromColumn: Outcomes.journey_id
+	toColumn: Journeys.journey_id
+	crossFilteringBehavior: oneDirection
+
+relationship d0342aff-d5ad-5599-81d1-91acaead8434
+	fromColumn: Usage.usage_date
+	toColumn: 'Date'.date
+	crossFilteringBehavior: oneDirection
+
+relationship 086f2db9-eca6-5f53-a4be-8a617a595928
+	fromColumn: Journeys.journey_date
+	toColumn: 'Date'.date
+	crossFilteringBehavior: oneDirection

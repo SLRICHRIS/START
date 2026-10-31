@@ -1,0 +1,3 @@
+# Optional: workbook builder requires artifact_tool available in your environment.
+# It may not be available in a standard public pip environment.
+-r requirements-core.txt

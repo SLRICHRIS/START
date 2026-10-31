@@ -1,0 +1,18 @@
+table 'Date'
+	lineageTag: d7b2915b-0852-5a3b-a714-b38f97e366c8
+
+	column date
+		dataType: dateTime
+		lineageTag: 900acc5f-a280-508b-890a-8d1000aea2f9
+		summarizeBy: none
+		sourceColumn: date
+		formatString: yyyy-MM-dd
+
+	partition Date = m
+		mode: directQuery
+		source =
+				let
+				    Source = PostgreSQL.Database(Server, Database, [CreateNavigationProperties=false]),
+				    Data = Source{[Schema="reporting",Item="dates"]}[Data]
+				in
+				    Data

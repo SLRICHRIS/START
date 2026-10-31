@@ -1,0 +1,118 @@
+{
+  "tables": {
+    "Usage": [
+      "event_id",
+      "journey_id",
+      "data_mode",
+      "occurred_at",
+      "usage_date",
+      "ingested_at",
+      "platform",
+      "stakeholder",
+      "stakeholder_step",
+      "stage",
+      "payer",
+      "beneficiary",
+      "provider",
+      "model",
+      "service_tier",
+      "status",
+      "usage_evidence",
+      "input_tokens",
+      "output_tokens",
+      "cached_input_tokens",
+      "cache_write_tokens",
+      "reasoning_output_tokens",
+      "total_tokens",
+      "latency_ms",
+      "estimated_cost_usd",
+      "has_usage",
+      "is_priced",
+      "is_error",
+      "ingestion_delay_ms"
+    ],
+    "Journeys": [
+      "journey_id",
+      "data_mode",
+      "occurred_at",
+      "journey_date",
+      "platform",
+      "stakeholder",
+      "policy_arm",
+      "experiment_id"
+    ],
+    "Outcomes": [
+      "event_id",
+      "journey_id",
+      "data_mode",
+      "occurred_at",
+      "booked",
+      "fulfilled",
+      "retained",
+      "resolved",
+      "revenue_usd",
+      "non_ai_variable_cost_usd",
+      "reported_pre_ai_contribution_usd"
+    ],
+    "Invoices": [
+      "event_id",
+      "data_mode",
+      "provider",
+      "payer",
+      "period_start",
+      "period_end",
+      "amount_usd",
+      "settlement"
+    ],
+    "Stage": [
+      "stage",
+      "stage_order"
+    ],
+    "Stakeholder": [
+      "stakeholder",
+      "stakeholder_label"
+    ],
+    "Date": [
+      "date"
+    ],
+    "Freshness": [
+      "data_mode",
+      "queried_at",
+      "latest_ingested_at",
+      "latest_occurred_at",
+      "ingest_idle_seconds",
+      "total_requests"
+    ]
+  },
+  "measures": [
+    "Requests",
+    "Known Tokens",
+    "Usage Coverage",
+    "Known Estimated Cost USD",
+    "Unpriced Requests",
+    "Pricing Coverage",
+    "Complete Estimated Cost USD",
+    "Cost per Priced Request USD",
+    "Error Rate",
+    "P95 Latency ms",
+    "Mean Ingestion Delay ms",
+    "Cached Input Share",
+    "Eligible Journeys",
+    "Final Outcomes",
+    "Outcome Coverage",
+    "Reported Bookings",
+    "Reported Fulfilments",
+    "Reported Retentions",
+    "Booking Rate All Eligible",
+    "Reported Revenue USD",
+    "Reported Pre AI Contribution USD",
+    "Reported Invoice Amount USD",
+    "Reported Paid Amount USD",
+    "Cohort Metered Cost USD",
+    "Cohort Contribution Before Fixed Fees USD",
+    "Ingest Idle Seconds",
+    "Data Mode"
+  ],
+  "native_desktop_validation": "not_run_in_linux",
+  "automatic_page_refresh": "enable_in_desktop_and_verify_capacity_policy"
+}

@@ -1,0 +1,8 @@
+{
+  "version": "2026-10-25-illustrative-snapshot",
+  "source": "https://developers.openai.com/api/docs/pricing",
+  "assumptions": "Illustrative standard short-context rates, USD per 1 million tokens; not an invoice. Verify current model eligibility, tier, region, taxes, cache writes and terms before using.",
+  "rates": [
+    {"model":"gpt-6-luna", "service_tier":"standard", "input_usd_per_million":0.05, "cached_input_usd_per_million":0.005, "output_usd_per_million":0.25}
+  ]
+}

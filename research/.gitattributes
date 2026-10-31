@@ -1,0 +1,12 @@
+*.csv text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.sql text eol=lf
+*.gz binary
+*.sqlite binary
+*.xlsx binary
+*.png binary
+# Retain raw input file bytes exactly; checksum verification depends on this.
+inputs/* -text
+# This archived release includes byte-level manifests. Preserve every archived payload through Git.
+* -text

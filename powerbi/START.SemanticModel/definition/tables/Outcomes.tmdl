@@ -1,0 +1,78 @@
+table Outcomes
+	lineageTag: a93cc110-0851-5d0a-8eae-ddd65ba29e06
+
+	column event_id
+		dataType: string
+		lineageTag: c93437f0-0a8e-50ed-a42a-0b9bb55cdb15
+		summarizeBy: none
+		sourceColumn: event_id
+
+	column journey_id
+		dataType: string
+		lineageTag: 3a9e64a9-7d6b-555f-a079-452fb4dd6472
+		summarizeBy: none
+		sourceColumn: journey_id
+
+	column data_mode
+		dataType: string
+		lineageTag: 09e4ff8e-7ff8-5f64-b033-edaf6bbf0d6c
+		summarizeBy: none
+		sourceColumn: data_mode
+
+	column occurred_at
+		dataType: dateTime
+		lineageTag: 1984be0c-5d40-5b4e-a2c5-123b73388b88
+		summarizeBy: none
+		sourceColumn: occurred_at
+		formatString: yyyy-MM-dd HH:mm:ss
+
+	column booked
+		dataType: boolean
+		lineageTag: 1e368b68-3dec-50a1-a5ca-d06cf56fbc51
+		summarizeBy: none
+		sourceColumn: booked
+
+	column fulfilled
+		dataType: boolean
+		lineageTag: 9a9435f9-0709-563b-970f-cc9349037541
+		summarizeBy: none
+		sourceColumn: fulfilled
+
+	column retained
+		dataType: boolean
+		lineageTag: e93861d1-2e4c-5b60-9f21-12177efd4661
+		summarizeBy: none
+		sourceColumn: retained
+
+	column resolved
+		dataType: boolean
+		lineageTag: b6cba74c-1328-5eb6-99f6-9bdf74c68972
+		summarizeBy: none
+		sourceColumn: resolved
+
+	column revenue_usd
+		dataType: double
+		lineageTag: d0bd1c0e-9735-5038-a719-ff766de8a121
+		summarizeBy: none
+		sourceColumn: revenue_usd
+
+	column non_ai_variable_cost_usd
+		dataType: double
+		lineageTag: 939a8bcd-4ea3-5b16-9f18-953578996540
+		summarizeBy: none
+		sourceColumn: non_ai_variable_cost_usd
+
+	column reported_pre_ai_contribution_usd
+		dataType: double
+		lineageTag: 59e9ff7d-1bfa-5e38-9716-e6038da0881e
+		summarizeBy: none
+		sourceColumn: reported_pre_ai_contribution_usd
+
+	partition Outcomes = m
+		mode: directQuery
+		source =
+				let
+				    Source = PostgreSQL.Database(Server, Database, [CreateNavigationProperties=false]),
+				    Data = Source{[Schema="reporting",Item="outcomes"]}[Data]
+				in
+				    Data

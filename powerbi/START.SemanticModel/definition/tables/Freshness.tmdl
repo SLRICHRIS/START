@@ -1,0 +1,50 @@
+table Freshness
+	lineageTag: d11d08af-6b57-5048-89cd-df88269c7a1b
+
+	column data_mode
+		dataType: string
+		lineageTag: 2689b008-9277-517f-9a72-f4c1931111f4
+		summarizeBy: none
+		sourceColumn: data_mode
+
+	column queried_at
+		dataType: dateTime
+		lineageTag: c968591f-6a07-5523-81df-8713bf4f38e7
+		summarizeBy: none
+		sourceColumn: queried_at
+		formatString: yyyy-MM-dd HH:mm:ss
+
+	column latest_ingested_at
+		dataType: dateTime
+		lineageTag: 1975d99c-006b-54bd-86f0-ff3b74cb5ea7
+		summarizeBy: none
+		sourceColumn: latest_ingested_at
+		formatString: yyyy-MM-dd HH:mm:ss
+
+	column latest_occurred_at
+		dataType: dateTime
+		lineageTag: 6136d11c-eff2-5715-9330-3780933fa56e
+		summarizeBy: none
+		sourceColumn: latest_occurred_at
+		formatString: yyyy-MM-dd HH:mm:ss
+
+	column ingest_idle_seconds
+		dataType: double
+		lineageTag: 1b33fb2e-cd80-5a1e-bb2e-843aa6482789
+		summarizeBy: none
+		sourceColumn: ingest_idle_seconds
+
+	column total_requests
+		dataType: int64
+		lineageTag: 8557ba98-ec23-5958-b26a-c5054416eaf4
+		summarizeBy: none
+		sourceColumn: total_requests
+
+	partition Freshness = m
+		mode: directQuery
+		source =
+				let
+				    Source = PostgreSQL.Database(Server, Database, [CreateNavigationProperties=false]),
+				    Data = Source{[Schema="reporting",Item="freshness"]}[Data]
+				in
+				    Data

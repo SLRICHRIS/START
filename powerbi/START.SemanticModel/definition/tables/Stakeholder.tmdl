@@ -1,0 +1,23 @@
+table Stakeholder
+	lineageTag: 41db2646-9006-5ad6-a029-181d7bbc674f
+
+	column stakeholder
+		dataType: string
+		lineageTag: c1ccc7b9-3d6c-5d8d-b2c8-37794657e7a9
+		summarizeBy: none
+		sourceColumn: stakeholder
+
+	column stakeholder_label
+		dataType: string
+		lineageTag: 09bd894f-3478-5532-87a9-f48ed03511aa
+		summarizeBy: none
+		sourceColumn: stakeholder_label
+
+	partition Stakeholder = m
+		mode: directQuery
+		source =
+				let
+				    Source = PostgreSQL.Database(Server, Database, [CreateNavigationProperties=false]),
+				    Data = Source{[Schema="reporting",Item="stakeholders"]}[Data]
+				in
+				    Data

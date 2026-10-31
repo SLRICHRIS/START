@@ -1,0 +1,37 @@
+{
+  "release": "1.0.0",
+  "release_date": "2026-10-31",
+  "api_tests": {
+    "passed": 42,
+    "skipped": 33,
+    "failures": 0
+  },
+  "preserved_research_tests": {
+    "passed": 35
+  },
+  "pbir_schema_documents": 61,
+  "microsoft_tom": {
+    "parsed": true,
+    "directquery_tables": 8,
+    "measures": 27,
+    "relationships": 6
+  },
+  "runtime_advisory_lookup": {
+    "packages": 27,
+    "known_findings": 0
+  },
+  "http_smoke": {
+    "backend": "isolated SQLite demo; not a PostgreSQL acceptance run",
+    "requests": 256,
+    "journeys": 100,
+    "stream_replay": "passed"
+  },
+  "compose_schema_validation": "passed",
+  "not_run": [
+    "PostgreSQL/Redis integration suite",
+    "Docker image build/runtime",
+    "Power BI Desktop render and publish",
+    "Actual customer/provider connection",
+    "Representative production load and recovery"
+  ]
+}

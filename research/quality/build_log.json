@@ -1,0 +1,59 @@
+{
+  "pass": 38,
+  "fail": 0,
+  "source_rows": {
+    "journeys": 160000,
+    "requests": 116788,
+    "subscription_invoice_rows": 54,
+    "stage_progression_rows": 36
+  },
+  "user_clusters": 83918,
+  "top_stages": [
+    [
+      "Consideration",
+      71099422
+    ],
+    [
+      "Support",
+      64483607
+    ],
+    [
+      "Fulfilment",
+      51084716
+    ],
+    [
+      "Booking",
+      43303592
+    ]
+  ],
+  "primary_itt": [
+    {
+      "metric": "booked",
+      "treatment": "efficient_ai",
+      "effect": 0.009885,
+      "ci95_low": 0.00417,
+      "ci95_high": 0.0156
+    },
+    {
+      "metric": "booked",
+      "treatment": "enhanced_ai",
+      "effect": 0.018998,
+      "ci95_low": 0.013315,
+      "ci95_high": 0.02468
+    },
+    {
+      "metric": "net_contribution_inr",
+      "treatment": "efficient_ai",
+      "effect": -2.325198,
+      "ci95_low": -3.075274,
+      "ci95_high": -1.575121
+    },
+    {
+      "metric": "net_contribution_inr",
+      "treatment": "enhanced_ai",
+      "effect": -2.776511,
+      "ci95_low": -3.511744,
+      "ci95_high": -2.041277
+    }
+  ]
+}

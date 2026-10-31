@@ -1,0 +1,185 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "076bdd50670faed44017",
+  "position": {
+    "x": 24,
+    "y": 588,
+    "z": 612,
+    "height": 288,
+    "width": 1392,
+    "tabOrder": 612
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Freshness"
+                    }
+                  },
+                  "Property": "data_mode"
+                }
+              },
+              "queryRef": "Freshness.data_mode",
+              "nativeQueryRef": "data_mode"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Freshness"
+                    }
+                  },
+                  "Property": "queried_at"
+                }
+              },
+              "queryRef": "Freshness.queried_at",
+              "nativeQueryRef": "queried_at"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Freshness"
+                    }
+                  },
+                  "Property": "latest_ingested_at"
+                }
+              },
+              "queryRef": "Freshness.latest_ingested_at",
+              "nativeQueryRef": "latest_ingested_at"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Freshness"
+                    }
+                  },
+                  "Property": "latest_occurred_at"
+                }
+              },
+              "queryRef": "Freshness.latest_occurred_at",
+              "nativeQueryRef": "latest_occurred_at"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Freshness"
+                    }
+                  },
+                  "Property": "ingest_idle_seconds"
+                }
+              },
+              "queryRef": "Freshness.ingest_idle_seconds",
+              "nativeQueryRef": "ingest_idle_seconds"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Detail and evidence \u00b7 rates and outcomes remain independently auditable'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#DCE4EE'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

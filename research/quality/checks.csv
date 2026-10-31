@@ -1,0 +1,39 @@
+check,result,observed
+expected_number_of_journeys,PASS,160000
+expected_number_of_requests,PASS,116788
+unique_journey_ids,PASS,
+unique_request_ids,PASS,
+synthetic_evidence_only,PASS,
+outcomes_binary,PASS,
+fulfilment_implies_booking,PASS,
+cached_tokens_are_subset,PASS,
+reasoning_tokens_are_subset,PASS,
+input_token_reconciliation,PASS,
+payer_reconciliation_per_request,PASS,
+request_to_journey_fk,PASS,
+request_platform_matches_journey,PASS,
+request_policy_matches_assignment,PASS,
+baseline_has_no_internal_requests,PASS,
+no_negative_ai_costs,PASS,
+source_external_ai_is_unknown,PASS,
+enterprise_cost_currency_bridge,PASS,
+fixed_fees_54_invoices,PASS,"(54, 4320.0)"
+enterprise_gold_ledger_reconciles,PASS,"(4539.832624, 219.832626, 4320.0)"
+journey_cost_components_reconcile,PASS,
+stage_progression_rows,PASS,36
+all_AI_requests_have_defined_stage,PASS,
+stage_event_totals_consistent,PASS,
+stage_token_totals_match_requests,PASS,
+stage_request_totals_match_requests,PASS,
+payer_request_totals_match_requests,PASS,
+enterprise_metered_matches_payer,PASS,
+cost_owners_are_known_internal_only,PASS,
+policy_assignment_supported,PASS,
+expected_18_platform_policy_cells,PASS,
+policy_comparison_eligible_denominator,PASS,
+all_payer_revenue_ledger_positive,PASS,
+cluster_count_is_sensible,PASS,"(160000, 83918)"
+causal_itt_estimates_finite,PASS,
+se_nonnegative,PASS,
+at_least_25_quality_checks,PASS,36
+sqlite_integrity,PASS,

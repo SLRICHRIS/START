@@ -1,0 +1,31 @@
+# Python / local environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+.pytest_cache/
+.mypy_cache/
+.coverage
+# private future production data
+private/
+data/private/
+secrets/
+*.pem
+*.key
+# build byproducts and local system files
+.DS_Store
+Thumbs.db
+quality/release_files_manifest.json
+quality/dashboard_build_log.txt
+quality/replay_log.txt
+quality/unit_test_log.txt
+# START pilot local participant ledger, secrets and exports
+pilot/*.sqlite
+pilot/*.db
+private/
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm

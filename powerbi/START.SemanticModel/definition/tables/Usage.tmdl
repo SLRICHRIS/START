@@ -1,0 +1,352 @@
+table Usage
+	lineageTag: 4100e22d-fb1c-54a6-b83e-44f5e1983aab
+
+	measure 'Requests' =
+			COUNTROWS(Usage)
+		formatString: #,0
+		displayFolder: START metrics
+		lineageTag: 3d10103b-4958-5d3a-9088-ffdcd8cb5189
+
+	measure 'Known Tokens' =
+			SUM(Usage[total_tokens])
+		formatString: #,0
+		displayFolder: START metrics
+		lineageTag: 7ce18193-1802-554f-96b9-6bf0c07015d1
+
+	measure 'Usage Coverage' =
+			DIVIDE(SUM(Usage[has_usage]), [Requests])
+		formatString: 0.0%
+		displayFolder: START metrics
+		lineageTag: 6743c8f8-d4b7-5b96-80c8-f322c9b3a6df
+
+	measure 'Known Estimated Cost USD' =
+			SUM(Usage[estimated_cost_usd])
+		formatString: $#,0.0000
+		displayFolder: START metrics
+		lineageTag: cd4def08-c967-5d41-9d17-c983974805bb
+
+	measure 'Unpriced Requests' =
+			[Requests] - SUM(Usage[is_priced])
+		formatString: #,0
+		displayFolder: START metrics
+		lineageTag: ba0135c7-6b6c-5f78-9d75-077a8b30298c
+
+	measure 'Pricing Coverage' =
+			DIVIDE(SUM(Usage[is_priced]), [Requests])
+		formatString: 0.0%
+		displayFolder: START metrics
+		lineageTag: 71c9f421-459e-50af-bf38-53066b756f51
+
+	measure 'Complete Estimated Cost USD' =
+			IF([Unpriced Requests] = 0, COALESCE([Known Estimated Cost USD], 0), BLANK())
+		formatString: $#,0.0000
+		displayFolder: START metrics
+		lineageTag: dced7b4c-84c9-5011-b6cf-e5d91da06ed5
+
+	measure 'Cost per Priced Request USD' =
+			DIVIDE([Known Estimated Cost USD], SUM(Usage[is_priced]))
+		formatString: $0.000000
+		displayFolder: START metrics
+		lineageTag: 29d1e54f-d7dd-58d4-aa94-ae7b002feab2
+
+	measure 'Error Rate' =
+			DIVIDE(SUM(Usage[is_error]), [Requests])
+		formatString: 0.0%
+		displayFolder: START metrics
+		lineageTag: dd7a2323-d87e-52f8-96a3-77bd7077269a
+
+	measure 'P95 Latency ms' =
+			PERCENTILEX.INC(Usage, Usage[latency_ms], 0.95)
+		formatString: #,0
+		displayFolder: START metrics
+		lineageTag: 5e71dc53-76be-506c-8222-2b8c89d1ad0f
+
+	measure 'Mean Ingestion Delay ms' =
+			AVERAGE(Usage[ingestion_delay_ms])
+		formatString: #,0
+		displayFolder: START metrics
+		lineageTag: 51f31c39-0890-51c8-b6ca-c1673dcd8952
+
+	measure 'Cached Input Share' =
+			IF(COUNT(Usage[cached_input_tokens]) = SUM(Usage[has_usage]), DIVIDE(SUM(Usage[cached_input_tokens]), SUM(Usage[input_tokens])), BLANK())
+		formatString: 0.0%
+		displayFolder: START metrics
+		lineageTag: 28ab79f0-d96b-5bc4-a50b-bcf7b8e30101
+
+	measure 'Eligible Journeys' =
+			COUNTROWS(Journeys)
+		formatString: #,0
+		displayFolder: START metrics
+		lineageTag: 52db2d5d-8ebc-58eb-a650-9bc550893fc4
+
+	measure 'Final Outcomes' =
+			COUNTROWS(Outcomes)
+		formatString: #,0
+		displayFolder: START metrics
+		lineageTag: 7f012fa9-e02f-5d66-89e4-c5562981c5a2
+
+	measure 'Outcome Coverage' =
+			DIVIDE([Final Outcomes], [Eligible Journeys])
+		formatString: 0.0%
+		displayFolder: START metrics
+		lineageTag: b5469c81-0d5e-53b3-8179-1cee16ae8570
+
+	measure 'Reported Bookings' =
+			CALCULATE(COUNTROWS(Outcomes), Outcomes[booked] = TRUE())
+		formatString: #,0
+		displayFolder: START metrics
+		lineageTag: 471854d7-fe50-576f-89f9-b44a8251e427
+
+	measure 'Reported Fulfilments' =
+			CALCULATE(COUNTROWS(Outcomes), Outcomes[fulfilled] = TRUE())
+		formatString: #,0
+		displayFolder: START metrics
+		lineageTag: 9ee72426-5ac9-5413-9a11-f4094e37ebd5
+
+	measure 'Reported Retentions' =
+			CALCULATE(COUNTROWS(Outcomes), Outcomes[retained] = TRUE())
+		formatString: #,0
+		displayFolder: START metrics
+		lineageTag: d1840286-3101-5ca3-b014-1022edd997e6
+
+	measure 'Booking Rate All Eligible' =
+			DIVIDE([Reported Bookings], [Eligible Journeys])
+		formatString: 0.0%
+		displayFolder: START metrics
+		lineageTag: e008126d-db7e-5cfa-8a9d-529a96f12cf2
+
+	measure 'Reported Revenue USD' =
+			SUM(Outcomes[revenue_usd])
+		formatString: $#,0.00
+		displayFolder: START metrics
+		lineageTag: 296d97d6-9a45-540e-8188-0b306f3ca0f4
+
+	measure 'Reported Pre AI Contribution USD' =
+			SUM(Outcomes[reported_pre_ai_contribution_usd])
+		formatString: $#,0.00
+		displayFolder: START metrics
+		lineageTag: e3cfd9c7-2a95-55cf-b84c-c16787854d60
+
+	measure 'Reported Invoice Amount USD' =
+			SUM(Invoices[amount_usd])
+		formatString: $#,0.00
+		displayFolder: START metrics
+		lineageTag: 2883b32b-ebf4-5196-ad2d-bc00437cda32
+
+	measure 'Reported Paid Amount USD' =
+			CALCULATE(SUM(Invoices[amount_usd]), Invoices[settlement] = "paid")
+		formatString: $#,0.00
+		displayFolder: START metrics
+		lineageTag: e87fb7cf-3629-5575-a8a2-effa3b72cf6a
+
+	measure 'Cohort Metered Cost USD' =
+			VAR Cohort = VALUES(Journeys[journey_id])
+			VAR Calls = CALCULATETABLE(Usage, REMOVEFILTERS('Date'), REMOVEFILTERS(Stage), TREATAS(Cohort, Usage[journey_id]), Usage[payer] = "enterprise_metered")
+			RETURN IF(COUNTROWS(FILTER(Calls, Usage[is_priced] = 0)) > 0, BLANK(), COALESCE(SUMX(Calls, Usage[estimated_cost_usd]), 0))
+		formatString: $#,0.0000
+		displayFolder: START metrics
+		lineageTag: 1926c6fe-13e0-5547-921d-52a151170437
+
+	measure 'Cohort Contribution Before Fixed Fees USD' =
+			VAR Cost = [Cohort Metered Cost USD]
+			RETURN IF([Outcome Coverage] = 1 && NOT ISBLANK(Cost), [Reported Pre AI Contribution USD] - Cost, BLANK())
+		formatString: $#,0.00
+		displayFolder: START metrics
+		lineageTag: 406e10c8-e0c7-5418-b87e-0416b93a13ce
+
+	measure 'Ingest Idle Seconds' =
+			MAX(Freshness[ingest_idle_seconds])
+		formatString: #,0
+		displayFolder: START metrics
+		lineageTag: 42c99799-936a-5a5e-8da3-ede7f119ea8d
+
+	measure 'Data Mode' =
+			SELECTEDVALUE(Freshness[data_mode], "UNCONFIGURED")
+		displayFolder: START metrics
+		lineageTag: 37665faa-ff3c-5e3f-92e4-714a26c15357
+
+	column event_id
+		dataType: string
+		lineageTag: 3986a768-3d5c-54e1-a380-1d2cf36d516d
+		summarizeBy: none
+		sourceColumn: event_id
+
+	column journey_id
+		dataType: string
+		lineageTag: 113ed233-9151-5fb1-bd6e-7b319e34c948
+		summarizeBy: none
+		sourceColumn: journey_id
+
+	column data_mode
+		dataType: string
+		lineageTag: a4e8ff4d-f089-586f-88bc-6b8d7e9b5dbf
+		summarizeBy: none
+		sourceColumn: data_mode
+
+	column occurred_at
+		dataType: dateTime
+		lineageTag: 84c0b25c-c15c-53bd-977a-ad88b20b1429
+		summarizeBy: none
+		sourceColumn: occurred_at
+		formatString: yyyy-MM-dd HH:mm:ss
+
+	column usage_date
+		dataType: dateTime
+		lineageTag: 9f9939ca-519c-53df-827c-581388b8aa2b
+		summarizeBy: none
+		sourceColumn: usage_date
+		formatString: yyyy-MM-dd
+
+	column ingested_at
+		dataType: dateTime
+		lineageTag: b947354c-e332-5f79-8a61-914becf8d7cc
+		summarizeBy: none
+		sourceColumn: ingested_at
+		formatString: yyyy-MM-dd HH:mm:ss
+
+	column platform
+		dataType: string
+		lineageTag: 32782812-28f6-5df6-a3b5-a6270908a60c
+		summarizeBy: none
+		sourceColumn: platform
+
+	column stakeholder
+		dataType: string
+		lineageTag: 52ee8d20-0482-53c0-a503-a527b6656539
+		summarizeBy: none
+		sourceColumn: stakeholder
+
+	column stakeholder_step
+		dataType: string
+		lineageTag: 646f5d0b-9bab-502f-a43c-ec81ac21c621
+		summarizeBy: none
+		sourceColumn: stakeholder_step
+
+	column stage
+		dataType: string
+		lineageTag: cfa40628-7e8a-5771-9fe7-d213debd42c7
+		summarizeBy: none
+		sourceColumn: stage
+
+	column payer
+		dataType: string
+		lineageTag: 08232ce7-e195-56bd-8151-a161296996a1
+		summarizeBy: none
+		sourceColumn: payer
+
+	column beneficiary
+		dataType: string
+		lineageTag: f884fe63-e722-5e84-bd29-ebfa53227972
+		summarizeBy: none
+		sourceColumn: beneficiary
+
+	column provider
+		dataType: string
+		lineageTag: 3790005a-b04e-535a-b373-8c0d34cb123b
+		summarizeBy: none
+		sourceColumn: provider
+
+	column model
+		dataType: string
+		lineageTag: 2de7b447-695f-5ed6-a314-b073ad708b61
+		summarizeBy: none
+		sourceColumn: model
+
+	column service_tier
+		dataType: string
+		lineageTag: 917e0cb4-3b5d-5c05-b122-aadb61db2c71
+		summarizeBy: none
+		sourceColumn: service_tier
+
+	column status
+		dataType: string
+		lineageTag: 0570b627-e5d2-59a0-b79c-9b661b25ef6d
+		summarizeBy: none
+		sourceColumn: status
+
+	column usage_evidence
+		dataType: string
+		lineageTag: eb30df83-7f10-54e3-ad9f-2919a65c57b9
+		summarizeBy: none
+		sourceColumn: usage_evidence
+
+	column input_tokens
+		dataType: int64
+		lineageTag: d98c63a7-90c4-5b44-b079-0ce194f15fd5
+		summarizeBy: none
+		sourceColumn: input_tokens
+
+	column output_tokens
+		dataType: int64
+		lineageTag: 56fc344e-1ec8-5b6b-abc0-f1bf9fb18fb5
+		summarizeBy: none
+		sourceColumn: output_tokens
+
+	column cached_input_tokens
+		dataType: int64
+		lineageTag: b043c4c2-8fa2-5951-9967-e307fa785693
+		summarizeBy: none
+		sourceColumn: cached_input_tokens
+
+	column cache_write_tokens
+		dataType: int64
+		lineageTag: 5d8b030d-dd70-5ed3-922f-51673e70a8d8
+		summarizeBy: none
+		sourceColumn: cache_write_tokens
+
+	column reasoning_output_tokens
+		dataType: int64
+		lineageTag: f1854dc0-24a3-5920-8474-8b8d077e9224
+		summarizeBy: none
+		sourceColumn: reasoning_output_tokens
+
+	column total_tokens
+		dataType: int64
+		lineageTag: c9197891-e5b5-55b6-9dd3-e0e324715230
+		summarizeBy: none
+		sourceColumn: total_tokens
+
+	column latency_ms
+		dataType: int64
+		lineageTag: 7f1a0ecd-89b1-5138-9c81-cd40a1141a09
+		summarizeBy: none
+		sourceColumn: latency_ms
+
+	column estimated_cost_usd
+		dataType: double
+		lineageTag: 4efaba4f-4a63-574c-bded-cf5e047fe36b
+		summarizeBy: none
+		sourceColumn: estimated_cost_usd
+
+	column has_usage
+		dataType: int64
+		lineageTag: 804174a9-1947-582e-821a-337295bae0a8
+		summarizeBy: none
+		sourceColumn: has_usage
+
+	column is_priced
+		dataType: int64
+		lineageTag: 45ce59c5-24ee-55b2-869f-21842be41ebe
+		summarizeBy: none
+		sourceColumn: is_priced
+
+	column is_error
+		dataType: int64
+		lineageTag: 58d25311-4133-583a-887f-c85f55c67fb7
+		summarizeBy: none
+		sourceColumn: is_error
+
+	column ingestion_delay_ms
+		dataType: double
+		lineageTag: 09bad37f-34b3-5683-82b3-9e36d2a37a3a
+		summarizeBy: none
+		sourceColumn: ingestion_delay_ms
+
+	partition Usage = m
+		mode: directQuery
+		source =
+				let
+				    Source = PostgreSQL.Database(Server, Database, [CreateNavigationProperties=false]),
+				    Data = Source{[Schema="reporting",Item="usage"]}[Data]
+				in
+				    Data

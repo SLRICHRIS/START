@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.0.0/schema.json",
+  "pageOrder": [
+    "01_executive",
+    "02_stakeholders",
+    "03_reliability",
+    "04_finance",
+    "05_governance"
+  ],
+  "activePageName": "01_executive"
+}

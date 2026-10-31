@@ -1,0 +1,14 @@
+{
+  "name": "START",
+  "dataColors": [
+    "#137C8B",
+    "#3156C8",
+    "#E6A23C",
+    "#8B5CF6",
+    "#DC6577",
+    "#56748F"
+  ],
+  "background": "#F3F6FB",
+  "foreground": "#14243B",
+  "tableAccent": "#137C8B"
+}

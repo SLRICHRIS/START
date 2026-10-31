@@ -1,0 +1,61 @@
+table Invoices
+	lineageTag: df0c479a-34b6-5533-a1a1-71eb123078c9
+
+	column event_id
+		dataType: string
+		lineageTag: d60ac08f-41b5-5c7f-9bb3-166959d1fc4f
+		summarizeBy: none
+		sourceColumn: event_id
+
+	column data_mode
+		dataType: string
+		lineageTag: da78b075-7e38-5f14-b602-7e5f13d85099
+		summarizeBy: none
+		sourceColumn: data_mode
+
+	column provider
+		dataType: string
+		lineageTag: 7fea3fc1-4dc2-5916-acd8-d03e2666b0d3
+		summarizeBy: none
+		sourceColumn: provider
+
+	column payer
+		dataType: string
+		lineageTag: d1c8798c-ef99-5a07-b9ee-106776ab738a
+		summarizeBy: none
+		sourceColumn: payer
+
+	column period_start
+		dataType: dateTime
+		lineageTag: e7aa1d4d-3845-50fd-a2d3-8495ad5c837c
+		summarizeBy: none
+		sourceColumn: period_start
+		formatString: yyyy-MM-dd HH:mm:ss
+
+	column period_end
+		dataType: dateTime
+		lineageTag: 6f1ae44c-927b-5860-9afb-b2202c5abcbb
+		summarizeBy: none
+		sourceColumn: period_end
+		formatString: yyyy-MM-dd HH:mm:ss
+
+	column amount_usd
+		dataType: double
+		lineageTag: 8b82d8c8-ec8e-57f3-9ffd-e5f999066330
+		summarizeBy: none
+		sourceColumn: amount_usd
+
+	column settlement
+		dataType: string
+		lineageTag: 136900fb-1286-5ad4-8d23-0e69bcd3a85e
+		summarizeBy: none
+		sourceColumn: settlement
+
+	partition Invoices = m
+		mode: directQuery
+		source =
+				let
+				    Source = PostgreSQL.Database(Server, Database, [CreateNavigationProperties=false]),
+				    Data = Source{[Schema="reporting",Item="invoices"]}[Data]
+				in
+				    Data

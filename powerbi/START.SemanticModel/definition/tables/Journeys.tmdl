@@ -1,0 +1,61 @@
+table Journeys
+	lineageTag: b93314a9-dc19-5f08-9712-fc1ab8216c11
+
+	column journey_id
+		dataType: string
+		lineageTag: fb7d891c-6e0d-5c47-a23f-6a671d7bd190
+		summarizeBy: none
+		sourceColumn: journey_id
+
+	column data_mode
+		dataType: string
+		lineageTag: 66fc57c5-f994-5112-ab40-ce291d7c4cb5
+		summarizeBy: none
+		sourceColumn: data_mode
+
+	column occurred_at
+		dataType: dateTime
+		lineageTag: ab676860-a7ac-5633-97e4-927dae63c9c2
+		summarizeBy: none
+		sourceColumn: occurred_at
+		formatString: yyyy-MM-dd HH:mm:ss
+
+	column journey_date
+		dataType: dateTime
+		lineageTag: 602334c5-fbfd-5c10-ab75-4be14e1e39d1
+		summarizeBy: none
+		sourceColumn: journey_date
+		formatString: yyyy-MM-dd
+
+	column platform
+		dataType: string
+		lineageTag: bfd1a9ce-9f4e-5c04-ae4b-4e968aec1924
+		summarizeBy: none
+		sourceColumn: platform
+
+	column stakeholder
+		dataType: string
+		lineageTag: 20841fef-a62a-5356-9828-a280e5e79efa
+		summarizeBy: none
+		sourceColumn: stakeholder
+
+	column policy_arm
+		dataType: string
+		lineageTag: 13cdf455-6f14-55df-9750-0ee41d66a645
+		summarizeBy: none
+		sourceColumn: policy_arm
+
+	column experiment_id
+		dataType: string
+		lineageTag: f33eebbd-92c4-56a0-8a0c-4412e37a20b3
+		summarizeBy: none
+		sourceColumn: experiment_id
+
+	partition Journeys = m
+		mode: directQuery
+		source =
+				let
+				    Source = PostgreSQL.Database(Server, Database, [CreateNavigationProperties=false]),
+				    Data = Source{[Schema="reporting",Item="journeys"]}[Data]
+				in
+				    Data

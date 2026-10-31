@@ -1,0 +1,37 @@
+name: Validate synthetic START research mart
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements-core.txt
+      - name: Install analysis requirements
+        run: python -m pip install -r requirements-core.txt
+      - name: Verify immutable source input checksums
+        run: python scripts/verify_inputs.py
+      - name: Rebuild all analytical tables
+        run: python pipeline/build.py --root .
+      - name: Run independent release tests
+        run: python -m unittest discover -s tests -v
+      - name: Verify generated warehouse provenance
+        run: python scripts/verify_outputs.py
+      - name: Validate START pilot in offline fixture mode (no key or network)
+        run: python scripts/pilot_smoke.py
+      - name: Verify public release file integrity
+        run: python scripts/release_manifest.py --check

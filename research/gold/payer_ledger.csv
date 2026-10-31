@@ -1,0 +1,4 @@
+payer_class,requests,distinct_journeys,input_tokens,cached_input_tokens,uncached_input_tokens,output_tokens,reasoning_output_subset,all_tokens,tokens_per_request,p50_tokens,p90_tokens,p95_tokens,mean_latency_ms,provider_errors,provider_estimated_cost_usd,enterprise_metered_usd,vendor_burden_usd,partner_burden_usd,evidence_status,enterprise_subscription_usd_aggregate_only
+enterprise_metered,82309,31065,141554824,52899691,88655133,35259823,723782,176814647,2148.181207,1660.0,4080.0,5339.0,721.489752,904,219.832626,219.832626,0.0,0.0,SIMULATED,0
+partner_sponsored,7072,2682,12544682,4821382,7723300,3069967,61559,15614649,2207.953761,1700.5,4179.7,5541.25,721.536199,63,19.116954,0.0,0.0,19.116954,SIMULATED,0
+vendor_bundle,27407,10284,47066607,17692829,29373778,11785869,244035,58852476,2147.35199,1663.0,4059.0,5335.1,719.585106,297,73.061581,0.0,73.061581,0.0,SIMULATED,4320.0
