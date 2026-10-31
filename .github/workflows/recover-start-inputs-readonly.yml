@@ -1,0 +1,34 @@
+name: Read-only recovery of original START inputs
+on:
+  push:
+    branches:
+      - codex/recover-start-inputs-readonly-20261101
+    paths:
+      - .github/workflows/recover-start-inputs-readonly.yml
+permissions: {}
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Read the existing public archive and verify the two synthetic inputs
+        shell: bash
+        run: |
+          python - <<'PY'
+          import base64, hashlib, io, urllib.request, zipfile
+          url = 'https://raw.githubusercontent.com/SLRICHRIS/START/16f31e65aceb33878f8bad6b4d65f24a5bad0ab4/START-Tokenomics-v1.0-API-PowerBI.zip'
+          with urllib.request.urlopen(url, timeout=90) as response:
+              archive = response.read()
+          with zipfile.ZipFile(io.BytesIO(archive)) as source:
+              for name, expected in [
+                  ('journey_mart.csv.gz', 'dfab28423e24a367e01670895df5c67825c6f4d5799e366906793f3889c001ac'),
+                  ('requests.csv.gz', '6660a18905f857beff816b65cd7067b54185210750618a602fe5e227985b120e'),
+              ]:
+                  data = source.read('START-Tokenomics/research/inputs/' + name)
+                  assert hashlib.sha256(data).hexdigest() == expected
+                  encoded = base64.b64encode(data).decode('ascii')
+                  print('START_FILE_BEGIN ' + name + ' ' + str(len(data)) + ' ' + expected, flush=True)
+                  for offset in range(0, len(encoded), 4096):
+                      print('START_FILE_DATA ' + encoded[offset:offset+4096], flush=True)
+                  print('START_FILE_END ' + name, flush=True)
+          PY
