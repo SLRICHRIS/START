@@ -2,8 +2,9 @@
   "release": "1.1.0",
   "release_date": "2026-11-06",
   "api_tests": {
-    "passed": 71,
-    "skipped": 43,
+    "environment": "GitHub Actions with isolated PostgreSQL and Redis",
+    "passed": 114,
+    "skipped": 1,
     "failures": 0
   },
   "pbir_schema_documents": 72,
@@ -11,7 +12,7 @@
     "directquery_tables": 9,
     "measures": 37,
     "relationships": 7,
-    "native_parser": "pending_CI"
+    "native_parser": "passed_CI"
   },
   "governance": {
     "sqlite_migration_upgrade_downgrade": "passed",
@@ -69,5 +70,13 @@
       "Actual customer/provider connection",
       "Representative production load and recovery"
     ]
+  },
+  "ci_verification": {
+    "run_url": "https://github.com/SLRICHRIS/START/actions/runs/42200711358",
+    "code_commit": "1c923e501b028a8dc737c32df863cb03fc7420bf",
+    "conclusion": "success",
+    "postgres_redis": "passed",
+    "docker_build_and_production_startup": "passed",
+    "locked_runtime_advisory_findings": 0
   }
 }

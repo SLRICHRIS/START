@@ -1,16 +1,19 @@
 # Validation record — 6 November 2026
 
-The v1.1 service-use governance extension was checked against the current repository source.
+The v1.1 service-use governance extension passed [GitHub Actions verification](https://github.com/SLRICHRIS/START/actions/runs/42200711358) for code commit `1c923e501b028a8dc737c32df863cb03fc7420bf`.
 
 | Check | Observed result |
 |---|---|
-| API/SDK/configuration/report suite | **71 passed**, 43 skipped where PostgreSQL/Redis services are required or the check is PostgreSQL-specific |
+| API/SDK/configuration/report suite | **114 passed**, 1 SQLite-side PostgreSQL-specific check skipped; isolated PostgreSQL and Redis services were available in CI |
 | Governance contract and accounting | Unit separation, unknown versus zero charge, evidence references, scope isolation, idempotency and atomic rollback passed locally |
 | Migration 0001 → 0002 → 0001 → 0002 | Passed on isolated SQLite; existing tenant data preserved and ORM metadata matched the upgraded schema |
 | HTTP/SDK demo and SSE replay | Passed: 100 synthetic journeys, 256 inference events and 4 separate governance observations; no provider inference calls |
 | Power BI schemas and field bindings | **72 PBIR JSON documents** passed; 9 DirectQuery tables, 37 measures, 7 declared relationships |
 | Python lint, formatting and release file scan | Passed |
-| PostgreSQL RLS / Redis, Microsoft TMDL parser and Docker | Extended tests included in CI; not executed in this local environment |
+| PostgreSQL RLS / Redis | Passed in CI, including governance tenant/mode isolation and read-only reporting permissions |
+| Microsoft TMDL parser | Passed in CI: 9 DirectQuery tables, 37 measures and 7 resolved relationships |
+| Dependency advisory lookup | No known vulnerabilities returned for the locked runtime requirements in this CI run |
+| Docker | Compose configuration, image build and production-mode API startup/readiness passed against isolated services |
 | Power BI Desktop render/publish | Requires Windows Desktop; not executed locally |
 
 The governance page measures only submitted observed uses. It neither detects all employee activity nor proves that budget exhaustion caused a switch. Its reported charges must not be added to inference estimates or invoice facts. The [governance guide](THIRD_PARTY_GOVERNANCE.md) defines these boundaries.
