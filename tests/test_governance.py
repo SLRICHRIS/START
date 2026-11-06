@@ -168,7 +168,7 @@ def test_sdk_delivers_governance_without_model_credentials(tmp_path, observation
     def accept(request):
         assert request.url.path == "/v1/governance"
         received.append(json.loads(request.content))
-        return httpx.Response(201, json={"accepted": 1, "duplicates": 0})
+        return httpx.Response(201, json={"accepted": 1, "duplicates": 0, "cursor": 1, "data_mode": "live"})
 
     with TelemetryClient(
         "http://localhost:8000", "test", tmp_path / "spool.sqlite", transport=httpx.MockTransport(accept)

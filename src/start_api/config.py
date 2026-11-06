@@ -24,6 +24,7 @@ class Settings(BaseSettings):
     enable_docs: bool = False
     rate_limit_per_minute: int = Field(default=600, ge=1, le=100_000)
     max_body_bytes: int = Field(default=1_048_576, ge=1024, le=10_485_760)
+    body_timeout_seconds: float = Field(default=10, ge=0.1, le=120)
     max_event_age_days: int = Field(default=90, ge=1, le=3650)
     freshness_slo_seconds: int = Field(default=60, ge=1)
 

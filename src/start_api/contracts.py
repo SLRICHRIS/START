@@ -43,6 +43,19 @@ class Contract(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True, allow_inf_nan=False)
 
 
+class IngestAck(Contract):
+    accepted: Annotated[int, Field(strict=True, ge=0, le=100)]
+    duplicates: Annotated[int, Field(strict=True, ge=0, le=100)]
+    cursor: Annotated[int, Field(strict=True, ge=0, le=9223372036854775807)]
+    data_mode: Literal["live", "demo"]
+
+    @model_validator(mode="after")
+    def reconciles(self):
+        if not 1 <= self.accepted + self.duplicates <= 100:
+            raise ValueError("Acknowledged batch size must be 1..100")
+        return self
+
+
 class Event(Contract):
     event_id: UUID
     occurred_at: datetime

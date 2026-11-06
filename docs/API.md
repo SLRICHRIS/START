@@ -27,3 +27,5 @@ HTTP outcomes: 401 invalid/expired/revoked credential; 403 insufficient scope; 4
 
 
 Governance uses a separate observation ledger and does not inflate inference counts or invoices. See [governance definitions](THIRD_PARTY_GOVERNANCE.md) for evidence requirements, allowance units, budget/fallback states and interpretation limits.
+
+In v1.2, successful writes have a strict `IngestAck` response: integer `accepted` and `duplicates` counts totaling 1–100, a nonnegative 64-bit integer `cursor`, and `data_mode` (`live` or `demo`). The SDK validates this response and the expected mode before deleting queued records. Actual body bytes are bounded and the total upload deadline defaults to 10 seconds (`START_BODY_TIMEOUT_SECONDS`); expired uploads return 408. Transient database connection/pool failures return 503 and Retry-After, with private error details omitted.

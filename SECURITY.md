@@ -8,3 +8,5 @@ The application trusts authorized producers to label stages, payer responsibilit
 
 Raw prompts, completions, patient names, email addresses and arbitrary JSON are not fields in the event contract. Pseudonymous journey/provider references can still be sensitive; restrict producer/reporting identities and retention accordingly.
 
+
+The v1.2 SDK binds each spool to an endpoint and credential digest and refuses ambiguous legacy queues. The API bounds upload time as well as bytes, redacts transient database errors and preserves strict acknowledgement semantics. Backups have an integrity manifest and a CI restore rehearsal; operators must still configure off-host encryption, retention and actual recovery objectives. See [the production guide](docs/PRODUCTION_READINESS.md).

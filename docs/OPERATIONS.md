@@ -14,7 +14,7 @@ Keys are high-entropy opaque tokens stored only as peppered HMAC hashes in the d
 
 ## Backups and retention
 
-`python scripts/backup.py` writes a binary PostgreSQL custom-format dump under `.private/backups/`. Encrypt and transfer it using the organization's backup platform. API-key hashes, tenant mappings and invoice metadata are still sensitive operational records. Back up the key pepper separately in the approved secret store. For managed PostgreSQL, enable point-in-time recovery and test restoration.
+`python scripts/backup.py` writes an exclusive PostgreSQL custom-format dump and SHA-256/size manifest under `.private/backups/`, validates the archive listing and removes failed partial output. Use `python scripts/backup.py --verify PATH` to detect archive corruption. Encrypt and transfer it using the organization's backup platform. API-key hashes, tenant mappings and invoice metadata are still sensitive operational records. Back up the key pepper separately in the approved secret store. For managed PostgreSQL, enable point-in-time recovery and test restoration.
 
 Restore into a new isolated database using the database owner's `pg_restore`, inspect its roles and reporter mappings, and rerun tests before switching traffic. Source reporting identities are external DB roles and must be provisioned/mapped deliberately in a restored environment. The repository does not auto-restore over a running database.
 
@@ -26,7 +26,9 @@ Keep PostgreSQL and Redis private. Add API replicas behind the HTTPS load balanc
 
 ## SDK behavior
 
-Use a private, backed-up local volume for the producer spool. Default bounds are 100,000 queued events, 100 events per batch and four attempts per flush. A full spool raises `BufferError`; the application must apply backpressure or route to an approved durable queue. A successful server acknowledgement is required before deletion. Multiple producer processes should use independent spools to preserve local event order.
+Use a private, backed-up local volume for the producer spool. Spools are bound to the exact endpoint and credential digest. Use a separate spool for each identity; drain the original before rotating credentials or upgrading an unbound v1.1 queue. Default bounds are 100,000 queued events, 100 events per batch and four attempts per flush. A full spool raises `BufferError`; the application must apply backpressure or route to an approved durable queue. A successful server acknowledgement is required before deletion. Multiple producer processes should use independent spools to preserve local event order.
 
 The SDK does not follow redirects or inherit environment proxy settings. If an enterprise network requires a proxy, configure an approved `httpx` transport explicitly and maintain TLS verification. Do not enable insecure certificate bypasses.
 
+
+The [v1.2 production guide](PRODUCTION_READINESS.md) defines the production override, release gates, backup restore rehearsal and bounded demo-only load tool. Retry-After supports bounded numeric and HTTP-date delays. A malformed acknowledgement preserves the queue; it never counts as successful delivery.

@@ -21,12 +21,14 @@ The runtime API container never receives the migration password. The ephemeral `
 
 On Linux, run admin commands with `docker compose run --rm --user "$(id -u):$(id -g)" admin ...` so newly created private credential files belong to the host operator. The README's default commands target Docker Desktop on Windows. Keep the host `.private` directory restricted to that operator.
 
+See [the v1.2 production and upgrade guide](PRODUCTION_READINESS.md) for the enforced Compose override, bound SDK spools, archive verification, restore rehearsal and measured load checks.
+
 ## Before external traffic
 
 1. Create infrastructure in the appropriate region and private network; PostgreSQL 17 is the reference target. Migration execution needs permission to install `btree_gist` and provision roles. When a managed provider requires DBA assistance, perform those operations through its approved role administrator.
 2. Run migrations once with the operator identity. Inspect the created roles: `start_app` must not own tables, be superuser or bypass RLS. The startup check rejects unsafe production use.
 3. Set `START_ENV=production`, `START_ENABLE_DOCS=false`, and an explicit JSON `START_ALLOWED_HOSTS` list. For local health probes include `localhost`; add the deployed hostname. Supply app/Redis/pepper secrets through `*_FILE` or a secret manager. Use encrypted connections for remote PostgreSQL/Redis and verify the remote server's CA, for example psycopg `sslmode=verify-full` with `sslrootcert` and `rediss://`.
-4. Configure HTTPS. The optional Caddy override is `docker compose -f compose.yaml -f deploy/compose.tls.yaml up -d`. Set `START_DOMAIN`, route the hostname correctly and keep API/DB/Redis ports private. Keep trusted proxy behavior bounded to the actual reverse proxy; the application does not authorize by forwarded client IP.
+4. Configure HTTPS. For external traffic use `docker compose -f compose.yaml -f deploy/compose.tls.yaml -f deploy/compose.production.yaml up -d --build`. The final override forces production mode and disables documentation even if a development `.env` is present. Set `START_DOMAIN`, route the hostname correctly and keep API/DB/Redis ports private. Keep trusted proxy behavior bounded to the actual reverse proxy; the application does not authorize by forwarded client IP.
 5. Create distinct live producer credentials with only their needed scopes. Bootstrap keys last 30 days and other keys default to 90 days. Record key IDs for rotation, then revoke broad bootstrap credentials. The pepper must be backed up securely; changing it invalidates all existing bearer credentials.
 6. Instrument a real application's existing calls. Complete provider streams before emitting usage, keep retry attempts distinct and persist the event ID before sending. Preserve unknown usage on provider failures. A producer may report billing data only when authorized to do so.
 7. Provision the Power BI reporter login, configure the private gateway and complete `POWER_BI.md` native checks. Configure capacity-compliant automatic page refresh per page.

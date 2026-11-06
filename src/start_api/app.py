@@ -12,13 +12,24 @@ from fastapi.responses import JSONResponse, Response, StreamingResponse
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from prometheus_client import CONTENT_TYPE_LATEST, Counter, Histogram, generate_latest
 from sqlalchemy import select, text
+from sqlalchemy.exc import OperationalError
+from sqlalchemy.exc import TimeoutError as PoolTimeout
 from sqlalchemy.orm import Session
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from . import __version__
 from .analytics import stages, usage_stats
 from .config import Settings, settings
-from .contracts import STEPS, GovernanceBatch, InvoiceBatch, JourneyBatch, OutcomeBatch, RateBatch, UsageBatch
+from .contracts import (
+    STEPS,
+    GovernanceBatch,
+    IngestAck,
+    InvoiceBatch,
+    JourneyBatch,
+    OutcomeBatch,
+    RateBatch,
+    UsageBatch,
+)
 from .database import make_engine, scope_session
 from .governance import governance_stats
 from .ingest import persist_batch
@@ -42,26 +53,15 @@ bearer = HTTPBearer(auto_error=False)
 
 
 class RequestBoundary:
-    def __init__(self, app, max_bytes):
-        self.app, self.max_bytes = app, max_bytes
+    def __init__(self, app, max_bytes, timeout_seconds=10):
+        self.app, self.max_bytes, self.timeout_seconds = app, max_bytes, timeout_seconds
 
     async def __call__(self, scope, receive, send):
         if scope["type"] != "http":
             return await self.app(scope, receive, send)
         request_id, started = str(uuid4()), time.monotonic()
         scope["start_request_id"] = request_id
-        chunks, size = [], 0
-        while True:
-            msg = await receive()
-            if msg["type"] == "http.disconnect":
-                return
-            size += len(msg.get("body", b""))
-            if size > self.max_bytes:
-                response = JSONResponse({"detail": "Request body too large", "request_id": request_id}, 413)
-                return await response(scope, receive, send)
-            chunks.append(msg.get("body", b""))
-            if not msg.get("more_body", False):
-                break
+        body, size = bytearray(), 0
         replayed = False
         status = 500
 
@@ -69,7 +69,7 @@ class RequestBoundary:
             nonlocal replayed
             if not replayed:
                 replayed = True
-                return {"type": "http.request", "body": b"".join(chunks), "more_body": False}
+                return {"type": "http.request", "body": bytes(body), "more_body": False}
             return await receive()
 
         async def safe_send(msg):
@@ -84,6 +84,25 @@ class RequestBoundary:
             await send(msg)
 
         try:
+            try:
+                async with asyncio.timeout(self.timeout_seconds):
+                    while True:
+                        msg = await receive()
+                        if msg["type"] == "http.disconnect":
+                            status = 499
+                            return
+                        size += len(msg.get("body", b""))
+                        if size > self.max_bytes:
+                            break
+                        body.extend(msg.get("body", b""))
+                        if not msg.get("more_body", False):
+                            break
+            except TimeoutError:
+                response = JSONResponse({"detail": "Request body timeout", "request_id": request_id}, 408)
+                return await response(scope, receive, safe_send)
+            if size > self.max_bytes:
+                response = JSONResponse({"detail": "Request body too large", "request_id": request_id}, 413)
+                return await response(scope, receive, safe_send)
             await self.app(scope, replay, safe_send)
         finally:
             route = getattr(scope.get("route"), "path", "unmatched")
@@ -131,28 +150,30 @@ def create_app(config: Settings | None = None):
         app.state.config = config
         app.state.engine = make_engine(config.database_url.get_secret_value())
         app.state.limiter = RateLimiter(config)
-        if config.env == "production":
-            with app.state.engine.connect() as c:
-                row = c.execute(
-                    text(
-                        "SELECT session_user, rolsuper, rolbypassrls FROM pg_roles WHERE rolname=session_user"
+        try:
+            if config.env == "production":
+                with app.state.engine.connect() as c:
+                    row = c.execute(
+                        text(
+                            "SELECT session_user, rolsuper, rolbypassrls FROM pg_roles WHERE rolname=session_user"
+                        )
+                    ).one()
+                    if row[0] != "start_app" or row[1] or row[2]:
+                        raise RuntimeError("Production API must use the non-owner start_app login")
+                    owns_data = c.scalar(
+                        text(
+                            "SELECT EXISTS (SELECT 1 FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname='public' AND c.relkind IN ('r','p') AND pg_has_role(c.relowner,'MEMBER')) OR pg_has_role((SELECT datdba FROM pg_database WHERE datname=current_database()),'MEMBER')"
+                        )
                     )
-                ).one()
-                if row[0] != "start_app" or row[1] or row[2]:
-                    raise RuntimeError("Production API must use the non-owner start_app login")
-                owns_data = c.scalar(
-                    text(
-                        "SELECT EXISTS (SELECT 1 FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname='public' AND c.relkind IN ('r','p') AND pg_has_role(c.relowner,'MEMBER')) OR pg_has_role((SELECT datdba FROM pg_database WHERE datname=current_database()),'MEMBER')"
-                    )
-                )
-                if owns_data:
-                    raise RuntimeError(
-                        "Production runtime cannot own, or inherit ownership of, database data"
-                    )
-        yield
-        app.state.engine.dispose()
-        if app.state.limiter.redis:
-            app.state.limiter.redis.close()
+                    if owns_data:
+                        raise RuntimeError(
+                            "Production runtime cannot own, or inherit ownership of, database data"
+                        )
+            yield
+        finally:
+            app.state.engine.dispose()
+            if app.state.limiter.redis:
+                app.state.limiter.redis.close()
 
     app = FastAPI(
         title="START Telemetry API",
@@ -163,7 +184,26 @@ def create_app(config: Settings | None = None):
         openapi_url="/openapi.json" if config.enable_docs else None,
     )
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=config.allowed_hosts)
-    app.add_middleware(RequestBoundary, max_bytes=config.max_body_bytes)
+    app.add_middleware(
+        RequestBoundary, max_bytes=config.max_body_bytes, timeout_seconds=config.body_timeout_seconds
+    )
+
+    @app.exception_handler(OperationalError)
+    @app.exception_handler(PoolTimeout)
+    async def database_unavailable(request, exc):
+        logger.error(
+            "database_unavailable request_id=%s exception=%s",
+            request.scope.get("start_request_id"),
+            type(exc).__name__,
+        )
+        return JSONResponse(
+            {
+                "detail": "Database temporarily unavailable",
+                "request_id": request.scope.get("start_request_id"),
+            },
+            503,
+            headers={"Retry-After": "5"},
+        )
 
     @app.exception_handler(RequestValidationError)
     async def validation_error(request, exc):
@@ -213,23 +253,23 @@ def create_app(config: Settings | None = None):
             "provenance": "Producer-supplied telemetry; provider_reported is an evidence claim, not independent attestation.",
         }
 
-    @app.post("/v1/journeys", status_code=201, tags=["ingest"])
+    @app.post("/v1/journeys", status_code=201, response_model=IngestAck, tags=["ingest"])
     def journeys(body: JourneyBatch, request: Request, p=Depends(require("ingest")), s=Depends(get_session)):
         return persist_batch(s, p, body.events, Journey, "journey", config.max_event_age_days)
 
-    @app.post("/v1/telemetry", status_code=201, tags=["ingest"])
+    @app.post("/v1/telemetry", status_code=201, response_model=IngestAck, tags=["ingest"])
     def telemetry(body: UsageBatch, request: Request, p=Depends(require("ingest")), s=Depends(get_session)):
         return persist_batch(s, p, body.events, Inference, "usage", config.max_event_age_days)
 
-    @app.post("/v1/outcomes", status_code=201, tags=["ingest"])
+    @app.post("/v1/outcomes", status_code=201, response_model=IngestAck, tags=["ingest"])
     def outcomes(body: OutcomeBatch, request: Request, p=Depends(require("ingest")), s=Depends(get_session)):
         return persist_batch(s, p, body.events, Outcome, "outcome", config.max_event_age_days)
 
-    @app.post("/v1/rates", status_code=201, tags=["finance"])
+    @app.post("/v1/rates", status_code=201, response_model=IngestAck, tags=["finance"])
     def rates(body: RateBatch, request: Request, p=Depends(require("prices")), s=Depends(get_session)):
         return persist_batch(s, p, body.events, RateCard, "rate", config.max_event_age_days)
 
-    @app.post("/v1/invoices", status_code=201, tags=["finance"])
+    @app.post("/v1/invoices", status_code=201, response_model=IngestAck, tags=["finance"])
     def invoices(body: InvoiceBatch, request: Request, p=Depends(require("finance")), s=Depends(get_session)):
         return persist_batch(s, p, body.events, Invoice, "invoice", config.max_event_age_days)
 
@@ -237,7 +277,7 @@ def create_app(config: Settings | None = None):
     def summary(p=Depends(require("read")), s=Depends(get_session), dates=Depends(window)):
         return usage_stats(s, p, *dates)
 
-    @app.post("/v1/governance", status_code=201, tags=["ingest"])
+    @app.post("/v1/governance", status_code=201, response_model=IngestAck, tags=["ingest"])
     def governance(body: GovernanceBatch, p=Depends(require("ingest")), s=Depends(get_session)):
         return persist_batch(
             s, p, body.events, GovernanceObservation, "governance", config.max_event_age_days

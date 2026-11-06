@@ -127,6 +127,13 @@ def run(output=None):
                             resumed = int(line.removeprefix("id: "))
                             break
                 assert resumed > first_id
+                load_spec = importlib.util.spec_from_file_location(
+                    "start_load", ROOT / "scripts/load_check.py"
+                )
+                load = importlib.util.module_from_spec(load_spec)
+                load_spec.loader.exec_module(load)
+                load_result = load.measure(url, token, requests=200, concurrency=8)
+                assert http.get("/v1/analytics/summary").json()["requests"] == summary["requests"] + 200
                 record = {
                     "status": "passed",
                     "backend": "isolated SQLite demo; not a PostgreSQL acceptance run",
@@ -137,6 +144,7 @@ def run(output=None):
                     "summary": summary,
                     "stages": stages,
                     "governance": governance,
+                    "bounded_load": load_result,
                 }
                 if output:
                     path = Path(output)

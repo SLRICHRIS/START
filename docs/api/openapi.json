@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "START Telemetry API",
-    "version": "1.1.0"
+    "version": "1.2.0"
   },
   "paths": {
     "/health/live": {
@@ -89,7 +89,9 @@
             "description": "Successful Response",
             "content": {
               "application/json": {
-                "schema": {}
+                "schema": {
+                  "$ref": "#/components/schemas/IngestAck"
+                }
               }
             }
           },
@@ -133,7 +135,9 @@
             "description": "Successful Response",
             "content": {
               "application/json": {
-                "schema": {}
+                "schema": {
+                  "$ref": "#/components/schemas/IngestAck"
+                }
               }
             }
           },
@@ -177,7 +181,9 @@
             "description": "Successful Response",
             "content": {
               "application/json": {
-                "schema": {}
+                "schema": {
+                  "$ref": "#/components/schemas/IngestAck"
+                }
               }
             }
           },
@@ -221,7 +227,9 @@
             "description": "Successful Response",
             "content": {
               "application/json": {
-                "schema": {}
+                "schema": {
+                  "$ref": "#/components/schemas/IngestAck"
+                }
               }
             }
           },
@@ -265,7 +273,9 @@
             "description": "Successful Response",
             "content": {
               "application/json": {
-                "schema": {}
+                "schema": {
+                  "$ref": "#/components/schemas/IngestAck"
+                }
               }
             }
           },
@@ -379,7 +389,9 @@
             "description": "Successful Response",
             "content": {
               "application/json": {
-                "schema": {}
+                "schema": {
+                  "$ref": "#/components/schemas/IngestAck"
+                }
               }
             }
           },
@@ -1022,6 +1034,45 @@
         },
         "type": "object",
         "title": "HTTPValidationError"
+      },
+      "IngestAck": {
+        "properties": {
+          "accepted": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Accepted"
+          },
+          "duplicates": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Duplicates"
+          },
+          "cursor": {
+            "type": "integer",
+            "maximum": 9.223372036854776e+18,
+            "minimum": 0.0,
+            "title": "Cursor"
+          },
+          "data_mode": {
+            "type": "string",
+            "enum": [
+              "live",
+              "demo"
+            ],
+            "title": "Data Mode"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "accepted",
+          "duplicates",
+          "cursor",
+          "data_mode"
+        ],
+        "title": "IngestAck"
       },
       "InvoiceBatch": {
         "properties": {

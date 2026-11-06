@@ -5,12 +5,12 @@
 
 **Connect each AI request to its workflow stage, stakeholder, payer and reported business outcome.**
 
-START v1.1 includes an authenticated telemetry API, PostgreSQL reporting views, a durable Python SDK, and a native Power BI project to the earlier research testbed. Applications send metadata from their existing AI calls; the service does not need their model-provider API keys.
+START v1.2 includes an authenticated telemetry API, PostgreSQL reporting views, a durable Python SDK, and a native Power BI project to the earlier research testbed. Applications send metadata from their existing AI calls; the service does not need their model-provider API keys.
 
 | Capability | Implementation |
 |---|---|
 | Event ingestion | FastAPI; strict versioned contracts; atomic batches of up to 100 events |
-| Durable delivery | SQLite producer outbox; explicit acknowledgements; bounded retry and backpressure |
+| Durable delivery | Endpoint/credential-bound SQLite outbox; strict acknowledgements; bounded retry and backpressure |
 | Access control | Expiring, revocable, scoped credentials bound to one tenant and one data mode |
 | Storage | PostgreSQL 17; database row policies; immutable event facts; versioned migrations |
 | Live updates | Committed event stream with reconnect cursors; DirectQuery reporting |
@@ -18,9 +18,10 @@ START v1.1 includes an authenticated telemetry API, PostgreSQL reporting views, 
 | Financial accounting | Decimal tariff estimates, explicit pricing coverage, separate invoice facts |
 | Power BI | Six PBIR pages, nine DirectQuery tables, 37 DAX measures; no embedded credentials |
 | Operations | Redis rate limits, request limits, readiness probes, protected Prometheus metrics |
-| Delivery | Docker Compose, hash-locked Python dependencies, GitHub Actions, Windows instructions |
+| Delivery | Production Compose override, hash-locked dependencies, generated-artifact checks and Windows instructions |
+| Recovery | Verified backup archives, checksum manifests and an isolated PostgreSQL restore rehearsal |
 
-**Release status:** production-oriented implementation, with executable checks and an explicit [deployment acceptance guide](docs/DEPLOYMENT.md). Live source access, host deployment, capacity settings and the final Power BI Desktop render require the operator's environment. This repository does not claim a deployed enterprise service or independently verified financial returns.
+**Release status:** production-hardened software with a [v1.2 release and upgrade guide](docs/PRODUCTION_READINESS.md), executable checks and an explicit [deployment acceptance guide](docs/DEPLOYMENT.md). Live source access, host deployment, capacity settings and the final Power BI Desktop render require the operator's environment. This repository does not claim a deployed enterprise service or independently verified financial returns.
 
 ## Data path
 
@@ -99,6 +100,7 @@ See the [field definitions, example and interpretation limits](docs/THIRD_PARTY_
 ```powershell
 python -m pip install --require-hashes -r requirements-dev.lock
 python -m pytest -q
+python scripts/check_generated.py
 python scripts/validate_powerbi.py
 python scripts/release_check.py
 ```
@@ -108,6 +110,10 @@ PostgreSQL/Redis integration tests run when their isolated test URLs are configu
 For an isolated HTTP/SDK demonstration without Docker, run `python scripts/smoke_local.py`. It creates and removes a temporary SQLite demo database and verifies stream replay. This is not a substitute for the PostgreSQL acceptance tests.
 
 See [validation evidence](docs/VALIDATION.md) for this package's completed and outstanding checks. To publish the source, follow the [GitHub guide](docs/GITHUB.md); the existing START repository receives updates through reviewed commits. The publishing scripts can create a separate private repository when needed.
+
+## Production operation
+
+Use the [production guide](docs/PRODUCTION_READINESS.md) for the hardened Compose override, SDK spool upgrade/credential rotation, verified backups, restore evidence and demo-only load acceptance. HTTP uploads have a bounded total read deadline; transient database failures return retryable, redacted responses. CI checks recovery, generated artifacts and the production container in addition to tenant isolation and accounting.
 
 ## Repository map
 
