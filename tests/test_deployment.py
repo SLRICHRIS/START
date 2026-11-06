@@ -21,11 +21,21 @@ def test_production_requires_postgres_redis_and_explicit_hosts():
         )
 
 
-def test_mounted_secret_loading(tmp_path):
+def test_mounted_secret_loading(tmp_path, monkeypatch):
+    monkeypatch.delenv("START_KEY_PEPPER", raising=False)
     p = tmp_path / "pepper"
     p.write_text("private-test-value" * 3)
     c = Settings(_env_file=None, database_url="sqlite:///local.db", key_pepper_file=p)
     assert c.key_pepper.get_secret_value() == p.read_text()
+
+
+def test_explicit_environment_secret_takes_precedence_over_file(tmp_path, monkeypatch):
+    p = tmp_path / "pepper"
+    p.write_text("file-secret-value" * 3)
+    supplied = "environment-secret-value" * 3
+    monkeypatch.setenv("START_KEY_PEPPER", supplied)
+    c = Settings(_env_file=None, env="testing", database_url="sqlite:///local.db", key_pepper_file=p)
+    assert c.key_pepper.get_secret_value() == supplied
 
 
 def test_isolated_runs_can_disable_local_dotenv(tmp_path, monkeypatch):
