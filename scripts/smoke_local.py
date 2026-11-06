@@ -103,6 +103,14 @@ def run(output=None):
                 assert summary["unpriced_requests"] > 0
                 stages = http.get("/v1/analytics/stages").json()["rows"]
                 assert sum(row["requests"] for row in stages) == summary["requests"]
+                governance_response = http.get("/v1/analytics/governance")
+                governance_response.raise_for_status()
+                governance = governance_response.json()
+                assert governance["observed_uses"] == 4
+                assert governance["known_tokens"] is None
+                assert governance["complete_reported_enterprise_charge_usd"] is None
+                assert governance["external_uses_after_budget_exhaustion"] == 2
+                assert governance["exhausted_without_approved_fallback"] == 1
                 first_id = None
                 with http.stream("GET", "/v1/stream") as stream:
                     stream.raise_for_status()
@@ -128,6 +136,7 @@ def run(output=None):
                     "stream_replay": "passed",
                     "summary": summary,
                     "stages": stages,
+                    "governance": governance,
                 }
                 if output:
                     path = Path(output)

@@ -198,3 +198,81 @@ class RateBatch(Contract):
 
 class InvoiceBatch(Contract):
     events: list[InvoiceEvent] = Field(min_length=1, max_length=100)
+
+
+class GovernanceEvent(Event):
+    """One observed service use. References identify evidence held outside START."""
+
+    team: Slug
+    service: Slug
+    access_route: Literal["direct_api", "third_party", "consumer_chat", "unknown"] = "unknown"
+    approval_status: Literal["approved", "unapproved", "pending", "unknown"] = "unknown"
+    approval_reference: Slug | None = None
+    funding_basis: Literal[
+        "enterprise_budget",
+        "site_funded_trial",
+        "paid_user_subsidy",
+        "advertiser_funded",
+        "partner_funded",
+        "user_api_key",
+        "unknown",
+    ] = "unknown"
+    funding_reference: Slug | None = None
+    claimed_provider: Slug | None = None
+    claimed_model: ModelName | None = None
+    model_evidence: Literal["unverified", "documented", "provider_reported"] = "unverified"
+    model_reference: Slug | None = None
+    data_classification: Literal["public", "internal", "confidential", "restricted", "unknown"] = "unknown"
+    data_review_status: Literal["reviewed", "not_reviewed", "unknown"] = "unknown"
+    data_review_reference: Slug | None = None
+    approved_budget_status: Literal["available", "near_limit", "exhausted", "unknown"] = "unknown"
+    fallback_service: Slug | None = None
+    fallback_approval_status: Literal["approved", "unapproved", "pending", "unknown"] = "unknown"
+    fallback_reference: Slug | None = None
+    allowance_unit: Literal["tokens", "site_credits", "requests", "usd", "unknown"] = "unknown"
+    allowance_remaining: Money | None = None
+    allowance_limit: Money | None = None
+    usage_evidence: Literal["provider_reported", "producer_reported", "unreported"] = "unreported"
+    input_tokens: Count | None = None
+    output_tokens: Count | None = None
+    enterprise_charge_usd: Money | None = None
+    charge_reference: Slug | None = None
+    reporting_source: Literal["instrumented", "self_reported", "admin_reported"] = "self_reported"
+
+    @model_validator(mode="after")
+    def evidence_and_units(self):
+        requirements = [
+            (self.approval_status == "approved", self.approval_reference, "Approval"),
+            (self.funding_basis != "unknown", self.funding_reference, "Funding"),
+            (self.model_evidence != "unverified", self.model_reference, "Model"),
+            (self.data_review_status == "reviewed", self.data_review_reference, "Data review"),
+            (self.fallback_approval_status == "approved", self.fallback_reference, "Fallback approval"),
+            (self.enterprise_charge_usd is not None, self.charge_reference, "Charge"),
+        ]
+        for required, reference, label in requirements:
+            if required and reference is None:
+                raise ValueError(label + " requires an evidence reference")
+        if (self.claimed_provider is None) != (self.claimed_model is None):
+            raise ValueError("Claimed provider and model must both be supplied or both omitted")
+        if self.model_evidence != "unverified" and self.claimed_model is None:
+            raise ValueError("Model evidence requires a claimed provider and model")
+        if self.fallback_service is None and self.fallback_approval_status != "unknown":
+            raise ValueError("Fallback approval requires a fallback service")
+        quantities = [self.allowance_remaining, self.allowance_limit]
+        if self.allowance_unit == "unknown" and any(v is not None for v in quantities):
+            raise ValueError("Allowance quantities require an explicit unit")
+        if self.allowance_unit in {"tokens", "requests"} and any(
+            v is not None and v != v.to_integral_value() for v in quantities
+        ):
+            raise ValueError("Token and request allowances require whole counts")
+        if all(v is not None for v in quantities) and self.allowance_remaining > self.allowance_limit:
+            raise ValueError("Remaining allowance exceeds its limit")
+        if (self.input_tokens is None) != (self.output_tokens is None):
+            raise ValueError("Input and output tokens must both be supplied or both null")
+        if (self.usage_evidence == "unreported") != (self.input_tokens is None):
+            raise ValueError("Usage evidence must match the presence of actual token counts")
+        return self
+
+
+class GovernanceBatch(Contract):
+    events: list[GovernanceEvent] = Field(min_length=1, max_length=100)

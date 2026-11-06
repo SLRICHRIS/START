@@ -34,3 +34,7 @@ The report's Date filter selects usage dates for resource metrics and registrati
 
 In the API, a summary's upper timestamp is exclusive. Its journey outcomes are measured as of that timestamp. In the report, cohort outcomes are the final records available at query time. Report totals and historical API snapshots can therefore differ when later outcomes arrive.
 
+
+## Third-party service observations
+
+The sixth report page uses a separate observed-use population, filtered by UTC observation date and team. Service-use counts are not added to inference requests; allowance balances are non-additive snapshots. Approval, funding, token evidence, charge coverage and post-exhaustion associations are defined in [Third-party AI usage and credit governance](THIRD_PARTY_GOVERNANCE.md). No all-employee coverage or causal budget effect is asserted.

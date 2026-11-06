@@ -1,0 +1,259 @@
+table Governance
+	lineageTag: 859b2eb3-4686-54e2-b9e5-503b58e1031b
+
+	column event_id
+		dataType: string
+		lineageTag: 33795427-8d0f-5a30-97b6-2cea5b3e3b09
+		summarizeBy: none
+		sourceColumn: event_id
+
+	column data_mode
+		dataType: string
+		lineageTag: 6cba6979-7964-5e37-b044-23287cbee0e7
+		summarizeBy: none
+		sourceColumn: data_mode
+
+	column occurred_at
+		dataType: dateTime
+		lineageTag: 82461852-e9a0-5f62-8d5e-01f2206d89c6
+		summarizeBy: none
+		sourceColumn: occurred_at
+		formatString: yyyy-MM-dd HH:mm:ss
+
+	column observation_date
+		dataType: dateTime
+		lineageTag: 8086628e-c7bb-542c-9370-9a241b1edb57
+		summarizeBy: none
+		sourceColumn: observation_date
+		formatString: yyyy-MM-dd HH:mm:ss
+
+	column team
+		dataType: string
+		lineageTag: edbdde8c-1cf0-53d2-ad4e-0e0fa47f69fd
+		summarizeBy: none
+		sourceColumn: team
+
+	column service
+		dataType: string
+		lineageTag: 3e919dde-9b6c-544e-8593-105daa47d61e
+		summarizeBy: none
+		sourceColumn: service
+
+	column access_route
+		dataType: string
+		lineageTag: 255df7fe-de6c-5cee-81c7-52a5b42910ae
+		summarizeBy: none
+		sourceColumn: access_route
+
+	column approval_status
+		dataType: string
+		lineageTag: bc3fc2eb-3c93-593f-a371-c3317895c179
+		summarizeBy: none
+		sourceColumn: approval_status
+
+	column approval_reference
+		dataType: string
+		lineageTag: 9ae9ec11-5cc8-5f27-a2a0-18b5d791fd93
+		summarizeBy: none
+		sourceColumn: approval_reference
+
+	column funding_basis
+		dataType: string
+		lineageTag: a604e63b-8981-534e-9d5c-19caaf8c784f
+		summarizeBy: none
+		sourceColumn: funding_basis
+
+	column funding_reference
+		dataType: string
+		lineageTag: 77e3dc41-2547-5378-8371-d3e387ec06b7
+		summarizeBy: none
+		sourceColumn: funding_reference
+
+	column claimed_provider
+		dataType: string
+		lineageTag: f8614bce-e27c-5c0e-ad65-3aa324a1f125
+		summarizeBy: none
+		sourceColumn: claimed_provider
+
+	column claimed_model
+		dataType: string
+		lineageTag: 349abdb9-bc16-501d-b560-a45be33585e3
+		summarizeBy: none
+		sourceColumn: claimed_model
+
+	column model_evidence
+		dataType: string
+		lineageTag: 08397ccc-29d9-59aa-b004-22cfef2e80b3
+		summarizeBy: none
+		sourceColumn: model_evidence
+
+	column model_reference
+		dataType: string
+		lineageTag: f319f05c-f7c7-5321-bdeb-fe0ee8c9f8b6
+		summarizeBy: none
+		sourceColumn: model_reference
+
+	column data_classification
+		dataType: string
+		lineageTag: a57a424a-1e47-5d8d-a566-a54380cbf125
+		summarizeBy: none
+		sourceColumn: data_classification
+
+	column data_review_status
+		dataType: string
+		lineageTag: 884b7db3-f494-57e6-9ba5-019f83bcf3d9
+		summarizeBy: none
+		sourceColumn: data_review_status
+
+	column data_review_reference
+		dataType: string
+		lineageTag: e6086079-1f39-5394-a2ea-10861fa7b5a3
+		summarizeBy: none
+		sourceColumn: data_review_reference
+
+	column approved_budget_status
+		dataType: string
+		lineageTag: c3ab2899-f051-5698-b18e-50dbd5c2765a
+		summarizeBy: none
+		sourceColumn: approved_budget_status
+
+	column fallback_service
+		dataType: string
+		lineageTag: 6d6bfcdc-8683-5ed9-83e0-fc4785bc983f
+		summarizeBy: none
+		sourceColumn: fallback_service
+
+	column fallback_approval_status
+		dataType: string
+		lineageTag: f7355f1e-35a2-561e-9eac-4f30a3302600
+		summarizeBy: none
+		sourceColumn: fallback_approval_status
+
+	column fallback_reference
+		dataType: string
+		lineageTag: de2eadef-26f3-56e4-977f-4e4b137af04b
+		summarizeBy: none
+		sourceColumn: fallback_reference
+
+	column allowance_unit
+		dataType: string
+		lineageTag: 5c908e4f-f5c6-5f09-870e-cd4213c1c377
+		summarizeBy: none
+		sourceColumn: allowance_unit
+
+	column allowance_remaining
+		dataType: double
+		lineageTag: 03fbd351-7f15-575d-a3a7-b64b92656aa7
+		summarizeBy: none
+		sourceColumn: allowance_remaining
+
+	column allowance_limit
+		dataType: double
+		lineageTag: 01483e92-fd45-598a-9caf-1b6d0d2566f1
+		summarizeBy: none
+		sourceColumn: allowance_limit
+
+	column usage_evidence
+		dataType: string
+		lineageTag: 7bf6a057-66dd-533f-bc86-736e6afff554
+		summarizeBy: none
+		sourceColumn: usage_evidence
+
+	column input_tokens
+		dataType: int64
+		lineageTag: 660b67e7-e4b1-5a46-9149-80cedfec8f66
+		summarizeBy: none
+		sourceColumn: input_tokens
+
+	column output_tokens
+		dataType: int64
+		lineageTag: fce1847b-241c-550c-a21e-60c2dfe8b9f2
+		summarizeBy: none
+		sourceColumn: output_tokens
+
+	column total_tokens
+		dataType: int64
+		lineageTag: 40bde32a-8bfe-5a18-a73c-d8aea36c86f5
+		summarizeBy: none
+		sourceColumn: total_tokens
+
+	column enterprise_charge_usd
+		dataType: double
+		lineageTag: fd7450b8-063a-5d2b-b659-e7824ce74ded
+		summarizeBy: none
+		sourceColumn: enterprise_charge_usd
+
+	column charge_reference
+		dataType: string
+		lineageTag: 1203da6c-4fd4-500c-a417-7583b446b93d
+		summarizeBy: none
+		sourceColumn: charge_reference
+
+	column reporting_source
+		dataType: string
+		lineageTag: 15a89ca7-1e8a-537d-ab13-4d972e673cb5
+		summarizeBy: none
+		sourceColumn: reporting_source
+
+	column is_unapproved
+		dataType: int64
+		lineageTag: fccca484-84c6-5046-8d46-8775d9c695c1
+		summarizeBy: none
+		sourceColumn: is_unapproved
+
+	column approval_unknown
+		dataType: int64
+		lineageTag: c978020c-93ae-538a-afba-5bde0b0b264d
+		summarizeBy: none
+		sourceColumn: approval_unknown
+
+	column is_third_party
+		dataType: int64
+		lineageTag: 12f6c480-1255-52fc-a4ab-1c73c356b347
+		summarizeBy: none
+		sourceColumn: is_third_party
+
+	column sensitive_unapproved
+		dataType: int64
+		lineageTag: 6b3e0799-3e25-5a5e-970e-2972d16bdc37
+		summarizeBy: none
+		sourceColumn: sensitive_unapproved
+
+	column external_after_exhaustion
+		dataType: int64
+		lineageTag: ad663b91-e388-5c2b-a486-1af2d171d14c
+		summarizeBy: none
+		sourceColumn: external_after_exhaustion
+
+	column exhausted_without_fallback
+		dataType: int64
+		lineageTag: c36287f0-0ae1-51a0-8d3b-31d0b69541a5
+		summarizeBy: none
+		sourceColumn: exhausted_without_fallback
+
+	column has_usage
+		dataType: int64
+		lineageTag: 38c12975-69e5-519e-a2d2-a3a36b68d626
+		summarizeBy: none
+		sourceColumn: has_usage
+
+	column has_charge
+		dataType: int64
+		lineageTag: e9eb32d5-9ee7-5aad-bbad-9d997ac343f5
+		summarizeBy: none
+		sourceColumn: has_charge
+
+	column suggested_action
+		dataType: string
+		lineageTag: 0311f0bf-2e4a-54af-88c9-317920b1aa10
+		summarizeBy: none
+		sourceColumn: suggested_action
+
+	partition Governance = m
+		mode: directQuery
+		source =
+				let
+				    Source = PostgreSQL.Database(Server, Database, [CreateNavigationProperties=false]),
+				    Data = Source{[Schema="reporting",Item="governance"]}[Data]
+				in
+				    Data

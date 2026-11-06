@@ -1,6 +1,66 @@
 table Usage
 	lineageTag: 4100e22d-fb1c-54a6-b83e-44f5e1983aab
 
+	measure 'Observed Service Uses' =
+			COUNTROWS(Governance)
+		formatString: #,0
+		displayFolder: START metrics
+		lineageTag: fecce595-19a0-5f9b-8eed-86587b8b10d1
+
+	measure 'Third Party Uses' =
+			SUM(Governance[is_third_party])
+		formatString: #,0
+		displayFolder: START metrics
+		lineageTag: 23cb71d3-27a3-5c26-a680-aa06eb32e1be
+
+	measure 'Unapproved Uses' =
+			SUM(Governance[is_unapproved])
+		formatString: #,0
+		displayFolder: START metrics
+		lineageTag: adf74e0c-bfc9-5ebc-92f2-320eb1b6b73e
+
+	measure 'Unknown Approval Uses' =
+			SUM(Governance[approval_unknown])
+		formatString: #,0
+		displayFolder: START metrics
+		lineageTag: 3cdf1301-48f6-53f0-abab-901dbd89f166
+
+	measure 'Sensitive Unapproved Uses' =
+			SUM(Governance[sensitive_unapproved])
+		formatString: #,0
+		displayFolder: START metrics
+		lineageTag: f82cbe4a-eff2-5db3-969d-37df2f6de24e
+
+	measure 'External Uses After Exhaustion' =
+			SUM(Governance[external_after_exhaustion])
+		formatString: #,0
+		displayFolder: START metrics
+		lineageTag: 06d0d261-1e4b-5c91-8a6c-2a81ce3e89b3
+
+	measure 'Exhausted Without Approved Fallback' =
+			SUM(Governance[exhausted_without_fallback])
+		formatString: #,0
+		displayFolder: START metrics
+		lineageTag: 25ebf68f-7b98-5e88-89ed-a24e66df2dee
+
+	measure 'Governance Usage Coverage' =
+			DIVIDE(SUM(Governance[has_usage]), [Observed Service Uses])
+		formatString: 0.0%
+		displayFolder: START metrics
+		lineageTag: e53d83e2-1a29-50d4-8b9f-af4514b7b35e
+
+	measure 'Governance Charge Coverage' =
+			DIVIDE(SUM(Governance[has_charge]), [Observed Service Uses])
+		formatString: 0.0%
+		displayFolder: START metrics
+		lineageTag: cae96d0a-6f85-5987-ad84-4274e7e82120
+
+	measure 'Known Reported Service Charge USD' =
+			SUM(Governance[enterprise_charge_usd])
+		formatString: $#,0.0000
+		displayFolder: START metrics
+		lineageTag: 1d52ccfc-4565-5cd6-bc94-aadc57a5a0d3
+
 	measure 'Requests' =
 			COUNTROWS(Usage)
 		formatString: #,0

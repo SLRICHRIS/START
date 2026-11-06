@@ -5,7 +5,7 @@
 
 **Connect each AI request to its workflow stage, stakeholder, payer and reported business outcome.**
 
-START v1.0 adds an authenticated telemetry API, PostgreSQL reporting views, a durable Python SDK, and a native Power BI project to the earlier research testbed. Applications send metadata from their existing AI calls; the service does not need their model-provider API keys.
+START v1.1 includes an authenticated telemetry API, PostgreSQL reporting views, a durable Python SDK, and a native Power BI project to the earlier research testbed. Applications send metadata from their existing AI calls; the service does not need their model-provider API keys.
 
 | Capability | Implementation |
 |---|---|
@@ -14,8 +14,9 @@ START v1.0 adds an authenticated telemetry API, PostgreSQL reporting views, a du
 | Access control | Expiring, revocable, scoped credentials bound to one tenant and one data mode |
 | Storage | PostgreSQL 17; database row policies; immutable event facts; versioned migrations |
 | Live updates | Committed event stream with reconnect cursors; DirectQuery reporting |
+| Service-use governance | Third-party approval, funding evidence, allowance units, exhausted budgets and approved fallbacks |
 | Financial accounting | Decimal tariff estimates, explicit pricing coverage, separate invoice facts |
-| Power BI | Five PBIR pages, eight DirectQuery tables, 27 DAX measures; no embedded credentials |
+| Power BI | Six PBIR pages, nine DirectQuery tables, 37 DAX measures; no embedded credentials |
 | Operations | Redis rate limits, request limits, readiness probes, protected Prometheus metrics |
 | Delivery | Docker Compose, hash-locked Python dependencies, GitHub Actions, Windows instructions |
 
@@ -83,8 +84,15 @@ Supply your actual, bounded tariff intervals through `/v1/rates`. Unsupported pr
 | Reliability and token accounting | Coverage, provider/model errors, latency and cache usage |
 | Contribution and payer ledger | Reported contribution, complete cohort estimates and invoice records |
 | Evidence, coverage and freshness | Unknown prices, missing usage/outcomes, live/demo scope and latest ingestion |
+| Third-party usage and credit governance | Observed external use, funding claims, approval evidence, allowance snapshots and fallback gaps |
 
 The Date dimension filters usage by usage date and journeys/outcomes by **journey registration cohort**. Stage filters usage; it does not invent a stage-level conversion denominator. Cohort contribution uses only linked enterprise-metered usage and explicitly excludes fixed fees. See the [metric definitions](docs/METRICS.md).
+
+## Third-party AI and credit exhaustion
+
+Record observed uses through `POST /v1/governance` or `client.enqueue("governance", event)`. The sixth Power BI page separates site credits from model tokens, reported free usage from unknown cost, and service approval from the model brand. It shows observed external uses after company budget exhaustion and gaps in approved fallbacks. Unknown activity is not inferred; post-exhaustion use is not a causal finding. Governance charges stay separate from inference estimates and invoices.
+
+See the [field definitions, example and interpretation limits](docs/THIRD_PARTY_GOVERNANCE.md). The existing demo seed includes four fictional examples. For an existing v1.0 database, run `start-admin migrate` before starting v1.1; readiness now requires schema version 2. Review the sixth page in Power BI Desktop after updating the project.
 
 ## Verify
 

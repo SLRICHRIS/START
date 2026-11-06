@@ -1,0 +1,255 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "dd2423e448d59f17453c",
+  "position": {
+    "x": 24,
+    "y": 588,
+    "z": 612,
+    "height": 288,
+    "width": 1392,
+    "tabOrder": 612
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Governance"
+                    }
+                  },
+                  "Property": "event_id"
+                }
+              },
+              "queryRef": "Governance.event_id",
+              "nativeQueryRef": "event_id"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Governance"
+                    }
+                  },
+                  "Property": "occurred_at"
+                }
+              },
+              "queryRef": "Governance.occurred_at",
+              "nativeQueryRef": "occurred_at"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Governance"
+                    }
+                  },
+                  "Property": "service"
+                }
+              },
+              "queryRef": "Governance.service",
+              "nativeQueryRef": "service"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Governance"
+                    }
+                  },
+                  "Property": "approved_budget_status"
+                }
+              },
+              "queryRef": "Governance.approved_budget_status",
+              "nativeQueryRef": "approved_budget_status"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Governance"
+                    }
+                  },
+                  "Property": "fallback_service"
+                }
+              },
+              "queryRef": "Governance.fallback_service",
+              "nativeQueryRef": "fallback_service"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Governance"
+                    }
+                  },
+                  "Property": "fallback_approval_status"
+                }
+              },
+              "queryRef": "Governance.fallback_approval_status",
+              "nativeQueryRef": "fallback_approval_status"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Governance"
+                    }
+                  },
+                  "Property": "allowance_unit"
+                }
+              },
+              "queryRef": "Governance.allowance_unit",
+              "nativeQueryRef": "allowance_unit"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Governance"
+                    }
+                  },
+                  "Property": "allowance_remaining"
+                }
+              },
+              "queryRef": "Governance.allowance_remaining",
+              "nativeQueryRef": "allowance_remaining"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Governance"
+                    }
+                  },
+                  "Property": "allowance_limit"
+                }
+              },
+              "queryRef": "Governance.allowance_limit",
+              "nativeQueryRef": "allowance_limit"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Governance"
+                    }
+                  },
+                  "Property": "suggested_action"
+                }
+              },
+              "queryRef": "Governance.suggested_action",
+              "nativeQueryRef": "suggested_action"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Allowance snapshots are not additive \u00b7 association does not establish causation'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#DCE4EE'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

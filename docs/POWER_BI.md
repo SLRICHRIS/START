@@ -1,6 +1,6 @@
 # Power BI connection and publishing
 
-The deliverable is a native **PBIP project**, appropriate for source control, with a TMDL semantic model and five PBIR report pages. It contains no customer data, cached model, provider credentials or PostgreSQL password. A PBIX binary is not fabricated in this Linux environment.
+The deliverable is a native **PBIP project**, appropriate for source control, with a TMDL semantic model and six PBIR report pages. It contains no customer data, cached model, provider credentials or PostgreSQL password. A PBIX binary is not fabricated in this Linux environment.
 
 ## Open locally
 
@@ -8,10 +8,10 @@ The deliverable is a native **PBIP project**, appropriate for source control, wi
 2. Use a current Windows Power BI Desktop release supporting PBIP, TMDL and PBIR. Enable the corresponding preview features if the installed release requires them, then restart Desktop.
 3. Open `powerbi/START.pbip`. Set the `Server` parameter to `localhost:5432` and `Database` to `start` under **Transform data → Manage parameters**. For a remote database, use its private gateway-resolvable hostname.
 4. Choose PostgreSQL **Database** authentication and the generated reporting username/password. Credentials belong in Desktop's protected credential store and in the service connection after publishing.
-5. Apply changes and open all five pages. If a native schema/render difference appears with the installed Desktop version, correct it in Desktop and save the updated text project before release. Microsoft JSON-schema validation is already available in the repository; it is not a native rendering test.
+5. Apply changes and open all six pages. If a native schema/render difference appears with the installed Desktop version, correct it in Desktop and save the updated text project before release. Microsoft JSON-schema validation is already available in the repository; it is not a native rendering test.
 6. Optionally import `START.theme.json` via **View → Themes → Browse for themes**.
 
-All eight model tables use DirectQuery over PostgreSQL views. No Import table is used for the dashboard's live facts. The reporting login is read-only and mapped at the database to exactly one tenant and mode. It cannot change this mapping by editing Power Query parameters or PostgreSQL session settings.
+All nine model tables use DirectQuery over PostgreSQL views. No Import table is used for the dashboard's live facts. The reporting login is read-only and mapped at the database to exactly one tenant and mode. It cannot change this mapping by editing Power Query parameters or PostgreSQL session settings.
 
 ## Refresh
 
@@ -44,3 +44,5 @@ Official references, checked for this implementation:
 - [DirectQuery](https://learn.microsoft.com/en-us/power-bi/connect-data/desktop-directquery-about)
 - [Automatic page refresh and capacity limits](https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-automatic-page-refresh)
 
+
+The sixth page filters observations by UTC observation date and team. Its service-use ledger is independent of journey cohorts and inference/invoice accounting. Do not sum allowance snapshots or treat site credits as model tokens. Reported service charges are shown alongside charge coverage; missing charges remain blank. See [governance metrics and limits](THIRD_PARTY_GOVERNANCE.md).

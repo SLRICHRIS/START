@@ -18,10 +18,21 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 from . import __version__
 from .analytics import stages, usage_stats
 from .config import Settings, settings
-from .contracts import STEPS, InvoiceBatch, JourneyBatch, OutcomeBatch, RateBatch, UsageBatch
+from .contracts import STEPS, GovernanceBatch, InvoiceBatch, JourneyBatch, OutcomeBatch, RateBatch, UsageBatch
 from .database import make_engine, scope_session
+from .governance import governance_stats
 from .ingest import persist_batch
-from .models import APIKey, Inference, Invoice, Journey, Outbox, Outcome, RateCard, SchemaVersion
+from .models import (
+    APIKey,
+    GovernanceObservation,
+    Inference,
+    Invoice,
+    Journey,
+    Outbox,
+    Outcome,
+    RateCard,
+    SchemaVersion,
+)
 from .security import Principal, RateLimiter, authenticate, aware
 
 REQUESTS = Counter("start_http_requests_total", "HTTP requests", ["method", "route", "status"])
@@ -184,7 +195,7 @@ def create_app(config: Settings | None = None):
     def ready(request: Request):
         try:
             with Session(request.app.state.engine) as s:
-                if s.scalar(select(SchemaVersion.value).where(SchemaVersion.name == "schema")) != "1":
+                if s.scalar(select(SchemaVersion.value).where(SchemaVersion.name == "schema")) != "2":
                     raise ValueError("schema mismatch")
             if request.app.state.limiter.redis:
                 request.app.state.limiter.redis.ping()
@@ -225,6 +236,16 @@ def create_app(config: Settings | None = None):
     @app.get("/v1/analytics/summary", tags=["read"])
     def summary(p=Depends(require("read")), s=Depends(get_session), dates=Depends(window)):
         return usage_stats(s, p, *dates)
+
+    @app.post("/v1/governance", status_code=201, tags=["ingest"])
+    def governance(body: GovernanceBatch, p=Depends(require("ingest")), s=Depends(get_session)):
+        return persist_batch(
+            s, p, body.events, GovernanceObservation, "governance", config.max_event_age_days
+        )
+
+    @app.get("/v1/analytics/governance", tags=["read"])
+    def governance_summary(p=Depends(require("read")), s=Depends(get_session), dates=Depends(window)):
+        return governance_stats(s, p, *dates)
 
     @app.get("/v1/analytics/stages", tags=["read"])
     def stage_summary(p=Depends(require("read")), s=Depends(get_session), dates=Depends(window)):

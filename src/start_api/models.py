@@ -190,3 +190,46 @@ class SchemaVersion(Base):
     __tablename__ = "schema_metadata"
     name: Mapped[str] = mapped_column(String(32), primary_key=True)
     value: Mapped[str] = mapped_column(Text)
+
+
+class GovernanceObservation(ScopedEvent, Base):
+    __tablename__ = "governance_observations"
+    team: Mapped[str] = mapped_column(String(64))
+    service: Mapped[str] = mapped_column(String(64))
+    access_route: Mapped[str] = mapped_column(String(24))
+    approval_status: Mapped[str] = mapped_column(String(16))
+    approval_reference: Mapped[str | None] = mapped_column(String(64))
+    funding_basis: Mapped[str] = mapped_column(String(32))
+    funding_reference: Mapped[str | None] = mapped_column(String(64))
+    claimed_provider: Mapped[str | None] = mapped_column(String(64))
+    claimed_model: Mapped[str | None] = mapped_column(String(128))
+    model_evidence: Mapped[str] = mapped_column(String(24))
+    model_reference: Mapped[str | None] = mapped_column(String(64))
+    data_classification: Mapped[str] = mapped_column(String(16))
+    data_review_status: Mapped[str] = mapped_column(String(16))
+    data_review_reference: Mapped[str | None] = mapped_column(String(64))
+    approved_budget_status: Mapped[str] = mapped_column(String(16))
+    fallback_service: Mapped[str | None] = mapped_column(String(64))
+    fallback_approval_status: Mapped[str] = mapped_column(String(16))
+    fallback_reference: Mapped[str | None] = mapped_column(String(64))
+    allowance_unit: Mapped[str] = mapped_column(String(16))
+    allowance_remaining: Mapped[Decimal | None] = mapped_column(Numeric(20, 8))
+    allowance_limit: Mapped[Decimal | None] = mapped_column(Numeric(20, 8))
+    usage_evidence: Mapped[str] = mapped_column(String(24))
+    input_tokens: Mapped[int | None] = mapped_column(BigInteger)
+    output_tokens: Mapped[int | None] = mapped_column(BigInteger)
+    enterprise_charge_usd: Mapped[Decimal | None] = mapped_column(Numeric(20, 8))
+    charge_reference: Mapped[str | None] = mapped_column(String(64))
+    reporting_source: Mapped[str] = mapped_column(String(24))
+    __table_args__ = (
+        CheckConstraint("allowance_remaining IS NULL OR allowance_remaining >= 0"),
+        CheckConstraint("allowance_limit IS NULL OR allowance_limit >= 0"),
+        CheckConstraint(
+            "allowance_remaining IS NULL OR allowance_limit IS NULL OR allowance_remaining <= allowance_limit"
+        ),
+        CheckConstraint("enterprise_charge_usd IS NULL OR enterprise_charge_usd >= 0"),
+        CheckConstraint(
+            "(input_tokens IS NULL AND output_tokens IS NULL) OR (input_tokens IS NOT NULL AND output_tokens IS NOT NULL AND input_tokens >= 0 AND output_tokens >= 0)"
+        ),
+        Index("ix_governance_scope_time", "tenant_id", "data_mode", "occurred_at"),
+    )

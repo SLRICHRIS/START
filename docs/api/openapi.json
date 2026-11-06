@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "START Telemetry API",
-    "version": "1.0.0"
+    "version": "1.1.0"
   },
   "paths": {
     "/health/live": {
@@ -357,6 +357,120 @@
         }
       }
     },
+    "/v1/governance": {
+      "post": {
+        "tags": [
+          "ingest"
+        ],
+        "summary": "Governance",
+        "operationId": "governance_v1_governance_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GovernanceBatch"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/v1/analytics/governance": {
+      "get": {
+        "tags": [
+          "read"
+        ],
+        "summary": "Governance Summary",
+        "operationId": "governance_summary_v1_analytics_governance_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "since",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Since"
+            }
+          },
+          {
+            "name": "until",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Until"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/analytics/stages": {
       "get": {
         "tags": [
@@ -518,6 +632,384 @@
   },
   "components": {
     "schemas": {
+      "GovernanceBatch": {
+        "properties": {
+          "events": {
+            "items": {
+              "$ref": "#/components/schemas/GovernanceEvent"
+            },
+            "type": "array",
+            "maxItems": 100,
+            "minItems": 1,
+            "title": "Events"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "events"
+        ],
+        "title": "GovernanceBatch"
+      },
+      "GovernanceEvent": {
+        "properties": {
+          "event_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Event Id"
+          },
+          "occurred_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Occurred At"
+          },
+          "team": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.:-]*$",
+            "title": "Team"
+          },
+          "service": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.:-]*$",
+            "title": "Service"
+          },
+          "access_route": {
+            "type": "string",
+            "enum": [
+              "direct_api",
+              "third_party",
+              "consumer_chat",
+              "unknown"
+            ],
+            "title": "Access Route",
+            "default": "unknown"
+          },
+          "approval_status": {
+            "type": "string",
+            "enum": [
+              "approved",
+              "unapproved",
+              "pending",
+              "unknown"
+            ],
+            "title": "Approval Status",
+            "default": "unknown"
+          },
+          "approval_reference": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.:-]*$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Approval Reference"
+          },
+          "funding_basis": {
+            "type": "string",
+            "enum": [
+              "enterprise_budget",
+              "site_funded_trial",
+              "paid_user_subsidy",
+              "advertiser_funded",
+              "partner_funded",
+              "user_api_key",
+              "unknown"
+            ],
+            "title": "Funding Basis",
+            "default": "unknown"
+          },
+          "funding_reference": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.:-]*$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Funding Reference"
+          },
+          "claimed_provider": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.:-]*$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Claimed Provider"
+          },
+          "claimed_model": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 128,
+                "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.:/-]*$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Claimed Model"
+          },
+          "model_evidence": {
+            "type": "string",
+            "enum": [
+              "unverified",
+              "documented",
+              "provider_reported"
+            ],
+            "title": "Model Evidence",
+            "default": "unverified"
+          },
+          "model_reference": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.:-]*$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Reference"
+          },
+          "data_classification": {
+            "type": "string",
+            "enum": [
+              "public",
+              "internal",
+              "confidential",
+              "restricted",
+              "unknown"
+            ],
+            "title": "Data Classification",
+            "default": "unknown"
+          },
+          "data_review_status": {
+            "type": "string",
+            "enum": [
+              "reviewed",
+              "not_reviewed",
+              "unknown"
+            ],
+            "title": "Data Review Status",
+            "default": "unknown"
+          },
+          "data_review_reference": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.:-]*$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Data Review Reference"
+          },
+          "approved_budget_status": {
+            "type": "string",
+            "enum": [
+              "available",
+              "near_limit",
+              "exhausted",
+              "unknown"
+            ],
+            "title": "Approved Budget Status",
+            "default": "unknown"
+          },
+          "fallback_service": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.:-]*$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fallback Service"
+          },
+          "fallback_approval_status": {
+            "type": "string",
+            "enum": [
+              "approved",
+              "unapproved",
+              "pending",
+              "unknown"
+            ],
+            "title": "Fallback Approval Status",
+            "default": "unknown"
+          },
+          "fallback_reference": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.:-]*$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fallback Reference"
+          },
+          "allowance_unit": {
+            "type": "string",
+            "enum": [
+              "tokens",
+              "site_credits",
+              "requests",
+              "usd",
+              "unknown"
+            ],
+            "title": "Allowance Unit",
+            "default": "unknown"
+          },
+          "allowance_remaining": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1000000000.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Allowance Remaining"
+          },
+          "allowance_limit": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1000000000.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Allowance Limit"
+          },
+          "usage_evidence": {
+            "type": "string",
+            "enum": [
+              "provider_reported",
+              "producer_reported",
+              "unreported"
+            ],
+            "title": "Usage Evidence",
+            "default": "unreported"
+          },
+          "input_tokens": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 1000000000.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Input Tokens"
+          },
+          "output_tokens": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 1000000000.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Output Tokens"
+          },
+          "enterprise_charge_usd": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1000000000.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Enterprise Charge Usd"
+          },
+          "charge_reference": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.:-]*$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Charge Reference"
+          },
+          "reporting_source": {
+            "type": "string",
+            "enum": [
+              "instrumented",
+              "self_reported",
+              "admin_reported"
+            ],
+            "title": "Reporting Source",
+            "default": "self_reported"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "event_id",
+          "occurred_at",
+          "team",
+          "service"
+        ],
+        "title": "GovernanceEvent",
+        "description": "One observed service use. References identify evidence held outside START."
+      },
       "HTTPValidationError": {
         "properties": {
           "detail": {

@@ -1,37 +1,73 @@
 {
-  "release": "1.0.0",
-  "release_date": "2026-10-31",
+  "release": "1.1.0",
+  "release_date": "2026-11-06",
   "api_tests": {
-    "passed": 42,
-    "skipped": 33,
+    "passed": 71,
+    "skipped": 43,
     "failures": 0
   },
-  "preserved_research_tests": {
-    "passed": 35
+  "pbir_schema_documents": 72,
+  "semantic_model": {
+    "directquery_tables": 9,
+    "measures": 37,
+    "relationships": 7,
+    "native_parser": "pending_CI"
   },
-  "pbir_schema_documents": 61,
-  "microsoft_tom": {
-    "parsed": true,
-    "directquery_tables": 8,
-    "measures": 27,
-    "relationships": 6
-  },
-  "runtime_advisory_lookup": {
-    "packages": 27,
-    "known_findings": 0
+  "governance": {
+    "sqlite_migration_upgrade_downgrade": "passed",
+    "unknown_vs_zero_and_allowance_units": "passed",
+    "api_sdk_and_scope_tests": "passed"
   },
   "http_smoke": {
     "backend": "isolated SQLite demo; not a PostgreSQL acceptance run",
     "requests": 256,
     "journeys": 100,
+    "governance_observations": 4,
     "stream_replay": "passed"
   },
-  "compose_schema_validation": "passed",
-  "not_run": [
+  "not_run_locally": [
     "PostgreSQL/Redis integration suite",
+    "Microsoft TMDL parser",
     "Docker image build/runtime",
     "Power BI Desktop render and publish",
     "Actual customer/provider connection",
     "Representative production load and recovery"
-  ]
+  ],
+  "previous_release": {
+    "release": "1.0.0",
+    "release_date": "2026-10-31",
+    "api_tests": {
+      "passed": 42,
+      "skipped": 33,
+      "failures": 0
+    },
+    "preserved_research_tests": {
+      "passed": 35
+    },
+    "pbir_schema_documents": 61,
+    "microsoft_tom": {
+      "parsed": true,
+      "directquery_tables": 8,
+      "measures": 27,
+      "relationships": 6
+    },
+    "runtime_advisory_lookup": {
+      "packages": 27,
+      "known_findings": 0
+    },
+    "http_smoke": {
+      "backend": "isolated SQLite demo; not a PostgreSQL acceptance run",
+      "requests": 256,
+      "journeys": 100,
+      "stream_replay": "passed"
+    },
+    "compose_schema_validation": "passed",
+    "not_run": [
+      "PostgreSQL/Redis integration suite",
+      "Docker image build/runtime",
+      "Power BI Desktop render and publish",
+      "Actual customer/provider connection",
+      "Representative production load and recovery"
+    ]
+  }
 }

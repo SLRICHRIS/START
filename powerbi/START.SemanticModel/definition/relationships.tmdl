@@ -27,3 +27,8 @@ relationship 086f2db9-eca6-5f53-a4be-8a617a595928
 	fromColumn: Journeys.journey_date
 	toColumn: 'Date'.date
 	crossFilteringBehavior: oneDirection
+
+relationship a763f829-8aad-51b8-9deb-920868be7d63
+	fromColumn: Governance.observation_date
+	toColumn: 'Date'.date
+	crossFilteringBehavior: oneDirection

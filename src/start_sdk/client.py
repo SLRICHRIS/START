@@ -9,9 +9,17 @@ from urllib.parse import urlsplit
 
 import httpx
 
-from start_api.contracts import InvoiceEvent, JourneyEvent, OutcomeEvent, RateEvent, UsageEvent
+from start_api.contracts import (
+    GovernanceEvent,
+    InvoiceEvent,
+    JourneyEvent,
+    OutcomeEvent,
+    RateEvent,
+    UsageEvent,
+)
 
 CONTRACTS = {
+    "governance": GovernanceEvent,
     "telemetry": UsageEvent,
     "journeys": JourneyEvent,
     "outcomes": OutcomeEvent,

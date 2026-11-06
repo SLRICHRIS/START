@@ -11,6 +11,52 @@ REPORT = ROOT / "START.Report"
 BASE = "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/"
 
 TABLES = {
+    "Governance": (
+        "governance",
+        {
+            "event_id": "string",
+            "data_mode": "string",
+            "occurred_at": "dateTime",
+            "observation_date": "dateTime",
+            "team": "string",
+            "service": "string",
+            "access_route": "string",
+            "approval_status": "string",
+            "approval_reference": "string",
+            "funding_basis": "string",
+            "funding_reference": "string",
+            "claimed_provider": "string",
+            "claimed_model": "string",
+            "model_evidence": "string",
+            "model_reference": "string",
+            "data_classification": "string",
+            "data_review_status": "string",
+            "data_review_reference": "string",
+            "approved_budget_status": "string",
+            "fallback_service": "string",
+            "fallback_approval_status": "string",
+            "fallback_reference": "string",
+            "allowance_unit": "string",
+            "allowance_remaining": "double",
+            "allowance_limit": "double",
+            "usage_evidence": "string",
+            "input_tokens": "int64",
+            "output_tokens": "int64",
+            "total_tokens": "int64",
+            "enterprise_charge_usd": "double",
+            "charge_reference": "string",
+            "reporting_source": "string",
+            "is_unapproved": "int64",
+            "approval_unknown": "int64",
+            "is_third_party": "int64",
+            "sensitive_unapproved": "int64",
+            "external_after_exhaustion": "int64",
+            "exhausted_without_fallback": "int64",
+            "has_usage": "int64",
+            "has_charge": "int64",
+            "suggested_action": "string",
+        },
+    ),
     "Usage": (
         "usage",
         {
@@ -104,6 +150,16 @@ TABLES = {
 }
 
 MEASURES = {
+    "Observed Service Uses": ("COUNTROWS(Governance)", "#,0"),
+    "Third Party Uses": ("SUM(Governance[is_third_party])", "#,0"),
+    "Unapproved Uses": ("SUM(Governance[is_unapproved])", "#,0"),
+    "Unknown Approval Uses": ("SUM(Governance[approval_unknown])", "#,0"),
+    "Sensitive Unapproved Uses": ("SUM(Governance[sensitive_unapproved])", "#,0"),
+    "External Uses After Exhaustion": ("SUM(Governance[external_after_exhaustion])", "#,0"),
+    "Exhausted Without Approved Fallback": ("SUM(Governance[exhausted_without_fallback])", "#,0"),
+    "Governance Usage Coverage": ("DIVIDE(SUM(Governance[has_usage]), [Observed Service Uses])", "0.0%"),
+    "Governance Charge Coverage": ("DIVIDE(SUM(Governance[has_charge]), [Observed Service Uses])", "0.0%"),
+    "Known Reported Service Charge USD": ("SUM(Governance[enterprise_charge_usd])", "$#,0.0000"),
     "Requests": ("COUNTROWS(Usage)", "#,0"),
     "Known Tokens": ("SUM(Usage[total_tokens])", "#,0"),
     "Usage Coverage": ("DIVIDE(SUM(Usage[has_usage]), [Requests])", "0.0%"),
@@ -234,6 +290,7 @@ def semantic_model():
         ("Outcomes.journey_id", "Journeys.journey_id"),
         ("Usage.usage_date", "'Date'.date"),
         ("Journeys.journey_date", "'Date'.date"),
+        ("Governance.observation_date", "'Date'.date"),
     ]
     (definition / "relationships.tmdl").write_text(
         "\n\n".join(
@@ -400,6 +457,18 @@ def report():
                 "Data Mode",
             ],
         ),
+        (
+            "06_third_party",
+            "06 · Third-party usage and credit governance",
+            [
+                "Observed Service Uses",
+                "Third Party Uses",
+                "Unapproved Uses",
+                "External Uses After Exhaustion",
+                "Exhausted Without Approved Fallback",
+                "Governance Charge Coverage",
+            ],
+        ),
     ]
     dump(
         REPORT / "definition/pages/pages.json",
@@ -440,18 +509,26 @@ def report():
             12,
             680 if name == "04_finance" else 900,
             70,
-            "Journey cohort / usage date · UTC",
+            "Service use observation date · UTC"
+            if name == "06_third_party"
+            else "Journey cohort / usage date · UTC",
         )
         visual(
             name,
             "actor",
             "slicer",
-            {"Values": [projection("Stakeholder", "stakeholder_label")]},
+            {
+                "Values": [
+                    projection("Governance", "team")
+                    if name == "06_third_party"
+                    else projection("Stakeholder", "stakeholder_label")
+                ]
+            },
             728 if name == "04_finance" else 948,
             12,
             320 if name == "04_finance" else 468,
             70,
-            "Stakeholder",
+            "Team" if name == "06_third_party" else "Stakeholder",
         )
         if name == "04_finance":
             visual(
@@ -585,6 +662,54 @@ def report():
                 projection("Invoices", c)
                 for c in ["provider", "payer", "period_start", "period_end", "settlement"]
             ] + [projection("Usage", "Reported Invoice Amount USD", True)]
+        elif name == "06_third_party":
+            visual(
+                name,
+                "services",
+                "tableEx",
+                {
+                    "Values": [
+                        projection("Governance", c)
+                        for c in [
+                            "service",
+                            "access_route",
+                            "approval_status",
+                            "funding_basis",
+                            "model_evidence",
+                        ]
+                    ]
+                    + [
+                        projection("Usage", m, True)
+                        for m in [
+                            "Observed Service Uses",
+                            "Sensitive Unapproved Uses",
+                            "Governance Usage Coverage",
+                            "Known Reported Service Charge USD",
+                            "Governance Charge Coverage",
+                        ]
+                    ]
+                },
+                24,
+                264,
+                1392,
+                300,
+                "Reported service uses only · charges separate from estimates and invoices",
+            )
+            cols = [
+                projection("Governance", c)
+                for c in [
+                    "event_id",
+                    "occurred_at",
+                    "service",
+                    "approved_budget_status",
+                    "fallback_service",
+                    "fallback_approval_status",
+                    "allowance_unit",
+                    "allowance_remaining",
+                    "allowance_limit",
+                    "suggested_action",
+                ]
+            ]
         else:
             visual(
                 name,
@@ -633,7 +758,9 @@ def report():
             588,
             1392,
             288,
-            "Detail and evidence · rates and outcomes remain independently auditable",
+            "Allowance snapshots are not additive · association does not establish causation"
+            if name == "06_third_party"
+            else "Detail and evidence · rates and outcomes remain independently auditable",
         )
     dump(
         ROOT / "START.theme.json",
@@ -659,4 +786,6 @@ def report():
 if __name__ == "__main__":
     semantic_model()
     report()
-    print("Generated START.pbip, 8 DirectQuery tables, 27 measures and five report pages")
+    print(
+        f"Generated START.pbip, {len(TABLES)} DirectQuery tables, {len(MEASURES)} measures and six report pages"
+    )

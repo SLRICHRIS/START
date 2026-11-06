@@ -1,0 +1,255 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "4d40aac03faefe6a2cfc",
+  "position": {
+    "x": 24,
+    "y": 264,
+    "z": 288,
+    "height": 300,
+    "width": 1392,
+    "tabOrder": 288
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Governance"
+                    }
+                  },
+                  "Property": "service"
+                }
+              },
+              "queryRef": "Governance.service",
+              "nativeQueryRef": "service"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Governance"
+                    }
+                  },
+                  "Property": "access_route"
+                }
+              },
+              "queryRef": "Governance.access_route",
+              "nativeQueryRef": "access_route"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Governance"
+                    }
+                  },
+                  "Property": "approval_status"
+                }
+              },
+              "queryRef": "Governance.approval_status",
+              "nativeQueryRef": "approval_status"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Governance"
+                    }
+                  },
+                  "Property": "funding_basis"
+                }
+              },
+              "queryRef": "Governance.funding_basis",
+              "nativeQueryRef": "funding_basis"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Governance"
+                    }
+                  },
+                  "Property": "model_evidence"
+                }
+              },
+              "queryRef": "Governance.model_evidence",
+              "nativeQueryRef": "model_evidence"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Usage"
+                    }
+                  },
+                  "Property": "Observed Service Uses"
+                }
+              },
+              "queryRef": "Usage.Observed Service Uses",
+              "nativeQueryRef": "Observed Service Uses"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Usage"
+                    }
+                  },
+                  "Property": "Sensitive Unapproved Uses"
+                }
+              },
+              "queryRef": "Usage.Sensitive Unapproved Uses",
+              "nativeQueryRef": "Sensitive Unapproved Uses"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Usage"
+                    }
+                  },
+                  "Property": "Governance Usage Coverage"
+                }
+              },
+              "queryRef": "Usage.Governance Usage Coverage",
+              "nativeQueryRef": "Governance Usage Coverage"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Usage"
+                    }
+                  },
+                  "Property": "Known Reported Service Charge USD"
+                }
+              },
+              "queryRef": "Usage.Known Reported Service Charge USD",
+              "nativeQueryRef": "Known Reported Service Charge USD"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Usage"
+                    }
+                  },
+                  "Property": "Governance Charge Coverage"
+                }
+              },
+              "queryRef": "Usage.Governance Charge Coverage",
+              "nativeQueryRef": "Governance Charge Coverage"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Reported service uses only \u00b7 charges separate from estimates and invoices'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#DCE4EE'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

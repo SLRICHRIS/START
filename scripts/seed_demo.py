@@ -117,6 +117,54 @@ def seed(credentials, count=200, spool=".private/demo-spool.sqlite"):
                 )
             if i % 20 == 0:
                 client.flush()
+        # Four fictional service uses for the governance page; never inferred from journey traffic.
+        for example in [
+            {
+                "service": "demo-trial-site",
+                "approval_status": "unapproved",
+                "data_classification": "confidential",
+                "approved_budget_status": "exhausted",
+            },
+            {
+                "service": "demo-reviewed-trial",
+                "approval_status": "approved",
+                "approval_reference": "DEMO_APPROVAL",
+                "data_classification": "public",
+                "approved_budget_status": "exhausted",
+                "fallback_service": "demo-company-api",
+                "fallback_approval_status": "approved",
+                "fallback_reference": "DEMO_FALLBACK_APPROVAL",
+                "funding_basis": "site_funded_trial",
+                "funding_reference": "DEMO_TRIAL_TERMS",
+                "allowance_unit": "site_credits",
+                "allowance_remaining": "10000",
+                "allowance_limit": "10000",
+                "enterprise_charge_usd": "0",
+                "charge_reference": "DEMO_ZERO_CHARGE_RECORD",
+            },
+            {"service": "demo-unknown-site"},
+            {
+                "service": "demo-near-limit",
+                "approval_status": "approved",
+                "approval_reference": "DEMO_APPROVAL",
+                "data_classification": "public",
+                "approved_budget_status": "near_limit",
+                "allowance_unit": "tokens",
+                "allowance_remaining": "500",
+                "allowance_limit": "10000",
+            },
+        ]:
+            client.enqueue(
+                "governance",
+                {
+                    "event_id": str(uuid4()),
+                    "occurred_at": now.isoformat(),
+                    "team": "demo-product-ops",
+                    "access_route": "third_party",
+                    "reporting_source": "admin_reported",
+                    **example,
+                },
+            )
         delivered = client.flush(max_batches=max(100, count * 4))
         print(
             f"DEMO ONLY: emitted {count} synthetic journeys through the API; final flush {delivered} events; pending {client.pending}"

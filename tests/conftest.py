@@ -27,7 +27,7 @@ def env(request, tmp_path):
     if backend == "sqlite":
         Base.metadata.create_all(owner)
         with Session(owner) as s:
-            s.add(SchemaVersion(name="schema", value="1"))
+            s.add(SchemaVersion(name="schema", value="2"))
             s.commit()
     config = Settings(
         _env_file=None,

@@ -9,6 +9,8 @@ Send `Authorization: Bearer <scoped credential>` over HTTPS. The tenant and `liv
 | `POST /v1/outcomes` | ingest | Record one final outcome per registered journey |
 | `POST /v1/rates` | prices | Submit immutable, non-overlapping tariff intervals |
 | `POST /v1/invoices` | finance | Submit distinct invoice lines |
+| `POST /v1/governance` | ingest | Record one observed service use, funding/approval evidence and allowance context |
+| `GET /v1/analytics/governance` | read | Observed-use indicators, coverage and the 50 most recent observations |
 | `GET /v1/metadata` | read | Current scope and stakeholder funnels |
 | `GET /v1/analytics/summary` | read | Usage, cost coverage and eligible-cohort outcomes |
 | `GET /v1/analytics/stages` | read | Stage × stakeholder × payer aggregations |
@@ -23,3 +25,5 @@ Unknown provider usage has `usage_evidence: "unreported"` and null counts; it is
 
 HTTP outcomes: 401 invalid/expired/revoked credential; 403 insufficient scope; 409 identity/reference conflict; 413 oversized body; 422 invalid event contract/window; 429 limit reached; 503 required dependency unavailable. Validation errors omit submitted values. The SDK retains events after failures; persistent conflicts require correction rather than blind retry.
 
+
+Governance uses a separate observation ledger and does not inflate inference counts or invoices. See [governance definitions](THIRD_PARTY_GOVERNANCE.md) for evidence requirements, allowance units, budget/fallback states and interpretation limits.

@@ -4,6 +4,7 @@ model Model
 	sourceQueryCulture: en-US
 	discourageImplicitMeasures
 
+	ref table Governance
 	ref table Usage
 	ref table Journeys
 	ref table Outcomes

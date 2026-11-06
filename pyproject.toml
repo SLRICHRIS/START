@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "start-tokenomics"
-version = "1.0.0"
+version = "1.1.0"
 description = "Tenant-scoped AI telemetry, outcome accounting and Power BI DirectQuery for START"
 requires-python = ">=3.12"
 dependencies = [
