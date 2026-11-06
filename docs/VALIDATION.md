@@ -1,3 +1,29 @@
+# Production-hardening validation — 6 November 2026
+
+START v1.2 passed [the full verification workflow](https://github.com/SLRICHRIS/START/actions/runs/42204709849) at commit `87882676097e6ee4cebc86972ff1e4efa4738d00`.
+
+| Check | Observed result |
+|---|---|
+| API/SDK/admin/configuration suite | **151 passed, 3 skipped**; all three skips are PostgreSQL-only checks on the SQLite fixture variant |
+| Administrative operations | Private bootstrap/key output, no secret logging, exclusive credential files, rotation/revocation and read-only scope-bound reporting login passed |
+| Queue isolation | Endpoint/credential binding, ambiguous legacy queue refusal, malformed acknowledgement preservation and bounded retry delays passed |
+| Request/outage boundaries | Upload byte/deadline limits, disconnect handling and redacted retryable database failures passed |
+| PostgreSQL recovery | Exported snapshot restored into a new disposable database; table counts/content fingerprints matched; forced row policies and unscoped runtime isolation passed |
+| Generated API/Power BI artifacts | Reproduced exactly; 72 PBIR documents and all field bindings passed |
+| Microsoft model parser | 9 DirectQuery tables, 37 measures and 7 relationships passed |
+| HTTP/SDK/SSE smoke | Real loopback HTTP, 100 synthetic journeys, 256 inference events, 4 governance observations, reconnect replay and a separate 200-write concurrent load passed |
+| Production container with PostgreSQL | **200 synthetic writes, 8 workers, zero errors**; measured p50 **34.8 ms**, p95 **48.5 ms** on this CI host |
+| Runtime dependencies | No known vulnerabilities returned by the locked-runtime advisory lookup in this run |
+| Release and infrastructure configuration | Lint/format, credential scan, digest-pinned images, development/production Compose, Caddy validation, image build and production startup passed |
+
+The load uses closed-loop, small metadata-only writes. It does not establish customer capacity, a production SLO or business impact. Its p95 threshold was deliberately unset because no deployment-specific target has been agreed. CI artifacts include `tests.xml`, `coverage.xml`, `recovery.json`, `http-smoke.json` and `postgres-load.json`.
+
+The [first v1.2 recovery artifact](https://github.com/SLRICHRIS/START/actions/runs/42204164329/artifacts/13496131515) recorded matching content in 11 tables (237 synthetic rows), 7 forced-RLS tables, zero rows visible to the unscoped runtime login and a verified 67,295-byte archive. This is an isolated CI rehearsal, not off-host production recovery or a promised RTO.
+
+Deployment-specific checks remain: native Power BI Desktop rendering/publishing; approved live provider, invoice and outcome reconciliation; actual DNS/TLS/private infrastructure; operator monitoring/retention; representative production load; encrypted off-host recovery; and owner-configured branch/environment protection. See [PRODUCTION_READINESS.md](PRODUCTION_READINESS.md).
+
+## Historical v1.1 validation
+
 # Validation record — 6 November 2026
 
 The v1.1 service-use governance extension passed [GitHub Actions verification](https://github.com/SLRICHRIS/START/actions/runs/42200711358) for code commit `1c923e501b028a8dc737c32df863cb03fc7420bf`.
