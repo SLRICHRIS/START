@@ -63,7 +63,7 @@ jobs:
       - run: python scripts/check_generated.py
       - run: python scripts/validate_powerbi.py
       - run: python scripts/smoke_local.py --output artifacts/http-smoke.json
-      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
           dotnet-version: "10.0.x"
       - run: dotnet run --project tools/ValidateModel -- powerbi/START.SemanticModel/definition
