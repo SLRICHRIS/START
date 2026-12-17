@@ -126,6 +126,7 @@ Use the [production guide](docs/PRODUCTION_READINESS.md) for the hardened Compos
 | `deploy/` | Database role initialization and TLS configuration |
 | `docs/` | API contract, operations, accounting and connection instructions |
 | `research/` | Preserved v0.7 synthetic research warehouse and local pilot |
+| [Voice-call replication package](reproducibility/voice-calls/) | Simulation data, Python code, receipt lists and reproduction instructions |
 
 The research archive retains its original provenance and limitations. Its synthetic rows are not imported into live production facts. Product ownership: **S. L. Richris**. No software/data reuse license has been added to the earlier research material.
 
