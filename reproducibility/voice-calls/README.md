@@ -6,6 +6,12 @@
 
 The ZIP contains the Python simulation, 480,000 order-policy histories for 120,000 simulated orders, receipt lists, verification code, aggregate public data and instructions for obtaining the original external inputs. The home-collection orders, calls and payer assignments are simulated. The public records support separate checks of event logging and attribution.
 
+## Enterprise records and sampling risk
+
+The [enterprise studies](./enterprise/) cover an insurance voice agent, bank callbacks, two lending workflow logs and procurement clearings. They also check why a one-sided audit of the simulated USD 50 savings claim needs at least 77 line checks and at most 78 at 1% risk. The insurance inputs are public aggregate logs. Individual insurance records are private. The other public sources test attribution and record linkage. None establishes a commercial AI settlement.
+
+Run `python -B enterprise/reproduce.py` from this directory for the offline checks. Add `--fetch` for the public-source analyses, or use `--data DIR` with [local copies](./enterprise/README.md). The scripts, aggregate results and input hashes are included.
+
 ## Verification experiments
 
 The [verification folder](./verification/) contains the Olist and Leeds attribution tests, matched baselines for the USD 50 savings claim, the statistical sampling bounds, the audit cost scenarios and the field validation design. Keep that folder beside the original ZIP. From this directory run `python -B verification/verify.py` for the offline fee checks or `python -B verification/verify.py --fetch --populations` to include the public source records and 20 additional simulations. See the [verification instructions](./verification/README.md) for the offline source option.

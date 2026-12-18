@@ -1,0 +1,13 @@
+AI_price_pct,target,proposed_labels,exact_confirmations,min_discrepancies_if_wrong,checks_1pct,conditional_miss_bound
+10,none,0,0,,0,
+25,staff,166,32,135,3,0.0060040606
+50,staff,166,113,54,12,0.0072603988
+60,staff,166,141,26,25,0.0097023892
+65,staff,166,155,12,52,0.0090786698
+69,staff,166,165,2,149,0.0099306316
+70,AI,55,54,2,50,0.0067340067
+75,AI,55,41,15,13,0.0082920093
+80,AI,55,29,27,7,0.0058347867
+90,AI,55,5,51,2,0.004040404
+95,none,0,0,,0,
+100,none,0,0,,0,

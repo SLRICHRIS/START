@@ -1,0 +1,164 @@
+{
+  "automated_single_receipts": {
+    "human_coded_clearing": 6045,
+    "human_coded_intervening_block_removal": 1082,
+    "one_batch_receipt": 8230,
+    "paired": 6348,
+    "without_adjustments": 8145
+  },
+  "both_goods_receipts_before_first_invoice": {
+    "all_within_disputed": 13,
+    "count_checks": 47,
+    "items": 324,
+    "link_checks": 171,
+    "maximum": 429,
+    "minimum": 382,
+    "newest_first": 416,
+    "oldest_first": 395,
+    "receipts": 648
+  },
+  "calendar_days": {
+    "14": {
+      "all_within_disputed": 3,
+      "count_checks": 176,
+      "items": 1022,
+      "link_checks": 603,
+      "maximum": 463,
+      "minimum": 287,
+      "newest_first": 460,
+      "oldest_first": 290,
+      "receipts": 2044
+    },
+    "21": {
+      "all_within_disputed": 39,
+      "count_checks": 205,
+      "items": 1022,
+      "link_checks": 603,
+      "maximum": 796,
+      "minimum": 591,
+      "newest_first": 757,
+      "oldest_first": 630,
+      "receipts": 2044
+    },
+    "28": {
+      "all_within_disputed": 35,
+      "count_checks": 186,
+      "items": 1022,
+      "link_checks": 603,
+      "maximum": 1073,
+      "minimum": 887,
+      "newest_first": 1038,
+      "oldest_first": 922,
+      "receipts": 2044
+    },
+    "30": {
+      "all_within_disputed": 38,
+      "count_checks": 173,
+      "items": 1022,
+      "link_checks": 603,
+      "maximum": 1145,
+      "minimum": 972,
+      "newest_first": 1107,
+      "oldest_first": 1010,
+      "receipts": 2044
+    },
+    "31": {
+      "all_within_disputed": 39,
+      "count_checks": 177,
+      "items": 1022,
+      "link_checks": 603,
+      "maximum": 1180,
+      "minimum": 1003,
+      "newest_first": 1141,
+      "oldest_first": 1042,
+      "receipts": 2044
+    },
+    "45": {
+      "all_within_disputed": 90,
+      "count_checks": 227,
+      "items": 1022,
+      "link_checks": 603,
+      "maximum": 1481,
+      "minimum": 1254,
+      "newest_first": 1391,
+      "oldest_first": 1344,
+      "receipts": 2044
+    },
+    "60": {
+      "all_within_disputed": 84,
+      "count_checks": 169,
+      "items": 1022,
+      "link_checks": 603,
+      "maximum": 1717,
+      "minimum": 1548,
+      "newest_first": 1633,
+      "oldest_first": 1632,
+      "receipts": 2044
+    },
+    "7": {
+      "all_within_disputed": 0,
+      "count_checks": 106,
+      "items": 1022,
+      "link_checks": 603,
+      "maximum": 292,
+      "minimum": 186,
+      "newest_first": 292,
+      "oldest_first": 186,
+      "receipts": 2044
+    },
+    "90": {
+      "all_within_disputed": 127,
+      "count_checks": 138,
+      "items": 1022,
+      "link_checks": 603,
+      "maximum": 1991,
+      "minimum": 1853,
+      "newest_first": 1864,
+      "oldest_first": 1980,
+      "receipts": 2044
+    }
+  },
+  "half_threshold": {
+    "high_replies_prove": 50,
+    "low_replies_refute": 124,
+    "required": 1022
+  },
+  "items_retained_in_sequence": {
+    "common_positive_value": 1330,
+    "feasible_timestamps": 1330,
+    "four_distinct_dates": 1022,
+    "two_receipts_two_clearings": 1353,
+    "without_adjustments": 243203
+  },
+  "matching_goods_receipts": {
+    "all_within_disputed": 31,
+    "count_checks": 142,
+    "items": 792,
+    "link_checks": 494,
+    "maximum": 853,
+    "minimum": 711,
+    "newest_first": 822,
+    "oldest_first": 742,
+    "receipts": 1584
+  },
+  "one_item_per_order": {
+    "all_within_disputed": 34,
+    "count_checks": 142,
+    "items": 785,
+    "link_checks": 478,
+    "maximum": 857,
+    "minimum": 715,
+    "newest_first": 823,
+    "oldest_first": 749,
+    "receipts": 1570
+  },
+  "source": {
+    "activities": 42,
+    "clearings": 194393,
+    "events": 1595923,
+    "goods_receipts": 314097,
+    "invoice_receipts": 228760,
+    "items": 251734,
+    "orders": 76349
+  }
+}

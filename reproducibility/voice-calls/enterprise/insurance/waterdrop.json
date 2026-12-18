@@ -1,0 +1,120 @@
+{
+  "staff": {
+    "calls": 27313,
+    "sale_calls": 967,
+    "any_refund_calls": 166,
+    "sale_calls_no_refund": 801,
+    "seconds_per_call": 119.31,
+    "minutes_per_sale_call": 56.17,
+    "minutes_per_sale_call_no_refund": 67.81
+  },
+  "AI": {
+    "calls": 15224,
+    "sale_calls": 288,
+    "any_refund_calls": 55,
+    "sale_calls_no_refund": 233,
+    "seconds_per_call": 89.72,
+    "minutes_per_sale_call": 79.05,
+    "minutes_per_sale_call_no_refund": 97.71
+  },
+  "break_even_AI_pct_of_staff_minute_price": 69.4,
+  "all_refund_call_labels_checks": 221,
+  "constructed_agent_link_test": [
+    {
+      "AI_price_pct": 10,
+      "AI_cost_higher": false,
+      "target": null,
+      "uniform_order_mean_checks": 0.0,
+      "first_x_with_higher_AI_cost": null,
+      "minimum_confirmations": 0
+    },
+    {
+      "AI_price_pct": 25,
+      "AI_cost_higher": false,
+      "target": "staff",
+      "uniform_order_mean_checks": 42.538922,
+      "first_x_with_higher_AI_cost": 190,
+      "minimum_confirmations": 32
+    },
+    {
+      "AI_price_pct": 50,
+      "AI_cost_higher": false,
+      "target": "staff",
+      "uniform_order_mean_checks": 150.215569,
+      "first_x_with_higher_AI_cost": 109,
+      "minimum_confirmations": 113
+    },
+    {
+      "AI_price_pct": 60,
+      "AI_cost_higher": false,
+      "target": "staff",
+      "uniform_order_mean_checks": 187.437126,
+      "first_x_with_higher_AI_cost": 81,
+      "minimum_confirmations": 141
+    },
+    {
+      "AI_price_pct": 65,
+      "AI_cost_higher": false,
+      "target": "staff",
+      "uniform_order_mean_checks": 206.047904,
+      "first_x_with_higher_AI_cost": 67,
+      "minimum_confirmations": 155
+    },
+    {
+      "AI_price_pct": 69,
+      "AI_cost_higher": false,
+      "target": "staff",
+      "uniform_order_mean_checks": 219.341317,
+      "first_x_with_higher_AI_cost": 57,
+      "minimum_confirmations": 165
+    },
+    {
+      "AI_price_pct": 70,
+      "AI_cost_higher": true,
+      "target": "AI",
+      "uniform_order_mean_checks": 214.071429,
+      "first_x_with_higher_AI_cost": 54,
+      "minimum_confirmations": 54
+    },
+    {
+      "AI_price_pct": 75,
+      "AI_cost_higher": true,
+      "target": "AI",
+      "uniform_order_mean_checks": 162.535714,
+      "first_x_with_higher_AI_cost": 41,
+      "minimum_confirmations": 41
+    },
+    {
+      "AI_price_pct": 80,
+      "AI_cost_higher": true,
+      "target": "AI",
+      "uniform_order_mean_checks": 114.964286,
+      "first_x_with_higher_AI_cost": 29,
+      "minimum_confirmations": 29
+    },
+    {
+      "AI_price_pct": 90,
+      "AI_cost_higher": true,
+      "target": "AI",
+      "uniform_order_mean_checks": 19.821429,
+      "first_x_with_higher_AI_cost": 5,
+      "minimum_confirmations": 5
+    },
+    {
+      "AI_price_pct": 95,
+      "AI_cost_higher": true,
+      "target": null,
+      "uniform_order_mean_checks": 0.0,
+      "first_x_with_higher_AI_cost": 0,
+      "minimum_confirmations": 0
+    },
+    {
+      "AI_price_pct": 100,
+      "AI_cost_higher": true,
+      "target": null,
+      "uniform_order_mean_checks": 0.0,
+      "first_x_with_higher_AI_cost": 0,
+      "minimum_confirmations": 0
+    }
+  ]
+}
