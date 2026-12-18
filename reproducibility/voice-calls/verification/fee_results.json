@@ -1,0 +1,16 @@
+{
+  "F_cents": 53587,
+  "U_cents": 45512,
+  "all_F": 4886,
+  "all_F_and_U": 8965,
+  "exact_largest": 4350,
+  "invoice_order": 4610,
+  "minimum_misassigned_cents": 3076,
+  "minimum_misassigned_lines": 137,
+  "order_mean": 4605.787,
+  "order_median": 4606.0,
+  "order_p025_nearest_rank": 4594,
+  "order_p975_nearest_rank": 4617,
+  "permutations": 1000,
+  "seed": 20261218
+}

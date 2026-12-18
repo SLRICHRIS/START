@@ -1,0 +1,28 @@
+{
+  "freight": {
+    "ambiguous": 283,
+    "exact": 304,
+    "items": 3103,
+    "largest": 334,
+    "largest_worse": 23,
+    "most_rivals": 304,
+    "most_rivals_worse": 0,
+    "orders": 1278,
+    "rivals": 688,
+    "uniform_exact_fraction": "139763/420",
+    "uniform_mean": 332.7690476190476
+  },
+  "price_plus_freight": {
+    "ambiguous": 4,
+    "exact": 4,
+    "items": 3103,
+    "largest": 5,
+    "largest_worse": 1,
+    "most_rivals": 4,
+    "most_rivals_worse": 0,
+    "orders": 1278,
+    "rivals": 5,
+    "uniform_exact_fraction": "14/3",
+    "uniform_mean": 4.666666666666667
+  }
+}

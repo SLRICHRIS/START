@@ -1,0 +1,13 @@
+test,alpha,check_sensitivity,checks,miss_bound
+fee_proportional_with_replacement,0.05,1.0,51,0.04905153900895481
+fee_proportional_with_replacement,0.05,0.95,54,0.04840965288281077
+fee_proportional_with_replacement,0.05,0.9,57,0.0486301239144576
+uniform_without_replacement,0.05,1.0,105,0.04885487712338632
+fee_proportional_with_replacement,0.01,1.0,78,0.009941885121900286
+fee_proportional_with_replacement,0.01,0.95,83,0.009521200910909985
+fee_proportional_with_replacement,0.01,0.9,87,0.009903824654020215
+uniform_without_replacement,0.01,1.0,160,0.009782238535193557
+fee_proportional_with_replacement,0.001,1.0,117,0.0009912954456004197
+fee_proportional_with_replacement,0.001,0.95,124,0.0009554636078136247
+fee_proportional_with_replacement,0.001,0.9,131,0.0009598117008788433
+uniform_without_replacement,0.001,1.0,237,0.000996772807410497

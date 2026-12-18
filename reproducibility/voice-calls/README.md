@@ -6,6 +6,10 @@
 
 The ZIP contains the Python simulation, 480,000 order-policy histories for 120,000 simulated orders, receipt lists, verification code, aggregate public data and instructions for obtaining the original external inputs. The home-collection orders, calls and payer assignments are simulated. The public records support separate checks of event logging and attribution.
 
+## Verification experiments
+
+The [verification folder](./verification/) contains the Olist and Leeds attribution tests, matched baselines for the USD 50 savings claim, the statistical sampling bounds, the audit cost scenarios and the field validation design. Keep that folder beside the original ZIP. From this directory run `python -B verification/verify.py` for the offline fee checks or `python -B verification/verify.py --fetch --populations` to include the public source records and 20 additional simulations. See the [verification instructions](./verification/README.md) for the offline source option.
+
 ## Run the checks
 
 Use Linux or WSL with Python 3.12.16. Download the ZIP and checksum to the same directory. Run the following commands in that directory.
